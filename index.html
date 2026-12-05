@@ -1,0 +1,1078 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Programming Concepts Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky bar, left section index with Day chips, one reading column of interactive sections */
+:root{
+  color-scheme:dark;
+  --bg:#050506; --surface:#0d0d10; --raised:#15151a; --line:#222229; --line2:#34343e;
+  --fg:#ecebf0; --soft:#bab9c3; --muted:#84838e;
+  --accent:#a79bff; --in:#6fd69c; --pr:#f2c75c; --out:#ff9db8; --blue:#78bcff;
+  --display:'Sora',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --bar:60px; --safe:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 15.5px/1.75 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--safe);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance}
+
+#top{position:sticky;top:var(--safe);z-index:40;height:var(--bar);display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:600 15px var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.sp{flex:1}
+.pill{font:500 12px var(--mono);color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.pill b{color:var(--in);font-weight:500}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--in),var(--pr),var(--out))}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:36px;padding:4px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--soft);transition:border-color .15s,color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--line2);color:var(--fg)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.go{background:var(--fg);color:#0a0a0c;border-color:var(--fg);font-weight:600}
+.btn.go:hover:not(:disabled){background:#fff;color:#000}
+#menuBtn{display:none}
+
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:calc(var(--bar) + var(--safe));height:calc(100vh - var(--bar) - var(--safe));overflow-y:auto;padding:22px 6px 40px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.days{display:flex;gap:8px;margin:0 0 18px 0;flex-wrap:wrap}
+.day{font:500 12px var(--mono);border:1px solid var(--line);border-radius:8px;padding:5px 11px;color:var(--muted)}
+.day.cur{background:var(--fg);color:#0a0a0c;border-color:var(--fg)}
+.day[aria-disabled]{opacity:.6;cursor:default}
+nav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+nav ol a{display:flex;align-items:baseline;gap:10px;padding:6px 10px 6px 14px;margin-left:-1px;border-left:1px solid transparent;color:var(--muted);font-size:13.5px;line-height:1.5}
+nav ol a span{font:400 11px var(--mono);min-width:20px;opacity:.7}
+nav ol a:hover{color:var(--fg)}
+nav ol a.on{color:var(--fg);border-left-color:var(--accent)}
+nav ol a.seen::after{content:"";margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--in);opacity:.8;align-self:center}
+main{min-width:0;padding-block:36px 100px;max-width:840px;width:100%}
+
+/* hero */
+.hero{padding-bottom:36px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eb{font:500 12.5px var(--mono);color:var(--accent);letter-spacing:.04em}
+.hero h1{font:300 clamp(36px,6vw,62px)/1.08 var(--display);letter-spacing:-.035em;margin:14px 0 18px}
+.hero h1 strong{font-weight:600;background:linear-gradient(95deg,var(--in),var(--pr) 50%,var(--out));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 26px}
+.hero-ipo{max-width:560px;margin:10px 0 30px}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.obj a{display:block;height:100%;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);transition:border-color .2s,transform .2s}
+.obj a:hover{border-color:var(--c);transform:translateY(-2px)}
+.obj small{font:500 11px var(--mono);color:var(--c);display:block;margin-bottom:6px;letter-spacing:.05em}
+.obj span{color:var(--fg);font-weight:500;line-height:1.5;display:block}
+
+/* sections */
+.sec{scroll-margin-top:calc(var(--bar) + var(--safe) + 8px);padding-top:56px}
+.sh{display:flex;gap:16px;align-items:baseline;margin-bottom:18px}
+.sh .eb{min-width:26px}
+h2{font:600 clamp(26px,3.6vw,34px)/1.2 var(--display);letter-spacing:-.025em;margin:0}
+h3{font:500 18px/1.4 var(--display);letter-spacing:-.01em;margin:30px 0 12px}
+p{margin:0 0 14px;color:var(--soft)}
+strong{color:var(--fg);font-weight:600}
+ul.plain{padding-left:20px;margin:0 0 16px;color:var(--soft)}
+ul.plain li{margin:5px 0}
+li::marker{color:var(--muted)}
+code,.mono{font-family:var(--mono)}
+:not(pre)>code{font-size:.86em;background:var(--raised);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--fg)}
+.note{border-left:2px solid var(--line2);padding:2px 0 2px 16px;margin:18px 0;color:var(--muted);font-size:14px}
+.note b{color:var(--soft);font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;min-width:0}
+.card h4{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--c,var(--soft))}
+.card p{margin:0;font-size:14.5px}
+.lab{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px;margin:22px 0;min-width:0}
+.lab>.tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-family:var(--mono);min-width:0}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:38px;font-size:14px;max-width:100%;color:var(--fg)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{width:100%;resize:vertical;min-height:84px;line-height:1.6}
+.out{font:400 13.5px/1.7 var(--mono);color:var(--soft);min-height:1.7em}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs button{background:none;border:1px solid transparent;border-radius:9px;padding:6px 14px;cursor:pointer;color:var(--muted);font-size:13.5px}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{background:var(--raised);border-color:var(--line2);color:var(--fg)}
+[role=tabpanel][hidden]{display:none}
+
+/* IPO */
+.ipo svg,.hero-ipo svg{width:100%;height:auto;display:block;overflow:visible}
+.ipo-n rect{fill:var(--surface);stroke:var(--c);stroke-width:1.5;transition:fill .25s}
+.ipo-n text{fill:var(--fg);font:500 17px var(--display);text-anchor:middle;dominant-baseline:central}
+.ipo-n.on rect{fill:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.ipo-n{transition:filter .25s}
+.ipo-n.on{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c) 55%,transparent))}
+.n-in{--c:var(--in)}.n-pr{--c:var(--pr)}.n-out{--c:var(--out)}
+.ipo-l{fill:none;stroke:var(--muted);stroke-width:1.5}
+.ipo-t{fill:var(--muted);font:400 12px var(--mono);text-anchor:middle}
+.hero-ipo .ipo-n{animation:glow 3s infinite}
+.hero-ipo .n-pr{animation-delay:1s}.hero-ipo .n-out{animation-delay:2s}
+@keyframes glow{0%,30%{filter:drop-shadow(0 0 12px color-mix(in srgb,var(--c) 70%,transparent))}34%,100%{filter:none}}
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.dev>div{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.dev h4{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;cursor:pointer;color:var(--soft)}
+.chip:hover,.chip:focus-visible{border-color:var(--c);color:var(--fg)}
+.sim{display:grid;gap:8px;margin-top:6px}
+.ph{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:10px 14px;transition:border-color .25s,background .25s}
+.ph b{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ph span{font:400 13.5px var(--mono);color:var(--soft);overflow-wrap:anywhere}
+.ph.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.ph.on span{color:var(--fg)}
+
+/* instruction demos */
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--soft);counter-increment:s;transition:all .2s;font-size:14.5px}
+.steps li::before{content:counter(s);font:500 11px var(--mono);color:var(--muted);min-width:18px}
+.steps li.done{color:var(--fg);border-color:color-mix(in srgb,var(--in) 45%,var(--line))}
+.steps li.done::before{content:"✓";color:var(--in)}
+.steps li.cur{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--fg)}
+.steps li .t{margin-left:auto;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid}
+.t.in{color:var(--in);border-color:var(--in)}.t.out{color:var(--out);border-color:var(--out)}.t.pr{color:var(--pr);border-color:var(--pr)}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--soft)}
+.sw input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--raised);border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:all .2s}
+.sw input:checked{background:color-mix(in srgb,var(--in) 30%,var(--bg))}
+.sw input:checked::after{left:20px;background:var(--in)}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.br>div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted);transition:all .2s}
+.br>div.on{border-color:var(--in);color:var(--fg);background:color-mix(in srgb,var(--in) 8%,var(--bg))}
+.br>div.on.no{border-color:var(--out);background:color-mix(in srgb,var(--out) 8%,var(--bg))}
+.br small{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+
+/* bits */
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.bit{width:44px;height:58px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 20px var(--mono);color:var(--muted);transition:all .15s}
+.bit small{font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+.bit[aria-pressed=true]{background:color-mix(in srgb,var(--pr) 18%,var(--bg));border-color:var(--pr);color:var(--pr);box-shadow:0 0 16px color-mix(in srgb,var(--pr) 30%,transparent)}
+.big{font:500 clamp(22px,4vw,30px) var(--mono);letter-spacing:.14em;color:var(--fg)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0;background:var(--surface)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+th{background:var(--raised);color:var(--fg);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.m{font-family:var(--mono);font-size:13px;color:var(--fg)}
+
+/* compiler */
+.flow3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.flow3>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0;transition:all .25s}
+.flow3 .ar{border:0;padding:0;display:flex;align-items:center;color:var(--muted)}
+.flow3 h5{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--c)}
+.flow3 code{border:0;background:none;padding:0;font-size:13.5px;overflow-wrap:anywhere;color:var(--fg)}
+.flow3>div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+
+/* flowchart */
+.fc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+.fc svg{width:100%;height:auto;display:block}
+.fn{cursor:pointer}
+.fn .sh2{fill:var(--bg);stroke:var(--c);stroke-width:1.5;transition:fill .2s}
+.fn text{fill:var(--fg);font:500 13px var(--body);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.fn:hover .sh2,.fn.on .sh2{fill:color-mix(in srgb,var(--c) 24%,var(--bg))}
+.fn:focus-visible{outline:none}.fn:focus-visible .sh2{stroke-width:3}
+.fe{fill:none;stroke:var(--muted);stroke-width:1.5}
+.fl{fill:var(--muted);font:500 12px var(--mono)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.legend div{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:12px 8px;font-size:12.5px;color:var(--soft);text-align:center}
+.legend svg{width:84px;height:40px}
+.legend path,.legend rect,.legend polygon{fill:none;stroke-width:1.5}
+.info{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);color:var(--soft);font-size:14.5px;min-height:96px}
+.info b{color:var(--fg)}
+
+/* exercise */
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0}
+details summary{cursor:pointer;padding:12px 16px;font-weight:500;color:var(--fg);list-style:none;display:flex;gap:10px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font:500 15px var(--mono);color:var(--accent);min-width:14px}
+details[open] summary::before{content:"–"}
+details>div{padding:0 16px 14px;color:var(--soft);font-size:14.5px}
+details>div p:last-child{margin-bottom:0}
+.k{font:500 11px var(--mono);color:var(--muted)}
+.ex{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px;margin:16px 0;min-width:0}
+.ex h3{margin:0 0 8px;display:flex;gap:10px;align-items:baseline}
+.ex h3 span{font:500 11px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.ex .hint{font-size:13.5px;color:var(--muted)}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.try label{display:flex;flex-direction:column;gap:4px;font:400 12px var(--mono);color:var(--muted)}
+.try input{width:92px}
+.sol{margin-top:12px}
+.sol ol{margin:8px 0 0;padding-left:22px}
+
+/* table align */
+tr.al td{cursor:default;transition:background .15s}
+tr.al:hover td{background:var(--raised);color:var(--fg)}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px;margin:12px 0}
+.q h4{font:500 15.5px/1.5 var(--body);margin:0 0 12px;color:var(--fg)}
+.q h4 span{font:500 11px var(--mono);color:var(--accent);margin-right:10px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;color:var(--soft);font-size:14.5px;transition:all .15s}
+.opts button:hover:not(:disabled){border-color:var(--line2);color:var(--fg)}
+.opts button.ok{border-color:var(--in);background:color-mix(in srgb,var(--in) 10%,var(--bg));color:var(--fg)}
+.opts button.bad{border-color:var(--out);background:color-mix(in srgb,var(--out) 10%,var(--bg));color:var(--fg)}
+.q .why{display:none;margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.q.done .why{display:block}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;font:500 14px var(--mono);color:var(--soft)}
+.sum{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sum li{display:flex;gap:12px;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:var(--surface);font-size:14.5px;color:var(--soft)}
+.sum li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent));margin-top:.6em}
+.foot{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:45}
+
+@media (min-width:921px){#top.gutter{padding-left:max(16px,env(safe-area-inset-left,0px),calc((100% - 1180px) / 2 + 16px));padding-right:max(16px,env(safe-area-inset-right,0px),calc((100% - 1180px) / 2 + 16px))}}
+@media (max-width:920px){
+  .shell{display:block}
+  #menuBtn{display:inline-flex}
+  nav{position:fixed;top:0;bottom:0;left:0;height:auto;width:min(310px,86vw);background:var(--surface);border-right:1px solid var(--line);z-index:50;transform:translateX(-102%);transition:transform .25s;visibility:hidden;padding:calc(var(--safe) + 18px) 14px calc(env(safe-area-inset-bottom,0px) + 32px) max(14px,env(safe-area-inset-left,0px))}
+  nav.open{transform:none;visibility:visible}
+  main{margin:0 auto;padding-block:20px 80px}
+}
+@media (max-width:640px){
+  .brand span{display:none}
+  .fc{grid-template-columns:1fr}
+  .fc svg{max-width:340px;margin:0 auto}
+  .dev{grid-template-columns:1fr}
+  .flow3{grid-template-columns:1fr}
+  .flow3 .ar{justify-content:center;transform:rotate(90deg)}
+  .br{grid-template-columns:1fr}
+  .bit{width:36px;height:52px}
+  .lab,.ex{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.t.ctl{color:var(--muted);border-color:var(--line2)}
+.steps li.skip{opacity:.35}
+.steps li.skip span:first-child{text-decoration:line-through}
+.mem{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 14px;font:400 13px/1.8 var(--mono);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.mem [data-out]{color:var(--fg)}
+.fx{display:inline-block;font:500 13px var(--mono);border:1px solid var(--line2);border-radius:8px;padding:2px 10px;color:var(--fg);margin:0 0 14px}
+.day[data-day]{cursor:pointer}
+.day[data-day]:hover:not(.cur){color:var(--fg);border-color:var(--line2)}
+</style></head><body>
+
+<div id="top" class="gutter">
+  <button class="btn" id="menuBtn" aria-controls="nav" aria-expanded="false">Menu</button>
+  <a class="brand" href="#top-of-page"><i></i><span>Programming Concepts</span></a>
+  <div class="sp"></div>
+  <div class="pill" id="prog" title="Sections you have scrolled through">Read <b>0</b> / 12</div>
+  <div id="bar"></div>
+</div>
+<div id="scrim" hidden></div>
+<div class="shell gutter" id="top-of-page">
+  <nav id="nav" aria-label="Sections">
+    <div class="days"><a class="day cur" data-day="1" href="#day-1" aria-current="page">Day 1</a><a class="day" data-day="2" href="#day-2">Day 2</a></div>
+    <ol id="toc"></ol>
+  </nav>
+  <main>
+  <div class="dayview" data-day="1" id="d1">
+    <!-- HERO -->
+    <section class="hero" id="intro" data-title="Overview">
+      <div class="eb">DAY 1 · CHAPTER 1</div>
+      <h1>Introduction to <strong>Programming Concepts</strong></h1>
+      <p class="lead">A computer is an electronic device used for storing and processing information. Most computers follow the basic principle of input, process and output for any problem, and they need a set of instructions called a program to do it.</p>
+      <div class="hero-ipo" id="heroIpo"></div>
+      <p class="lead">This chapter introduces the input, process and output requirements of a computer. It explains the role of programs and programming languages in passing instructions to a computer, and describes the tools used for problem solving. Every section below has something to click.</p>
+      <ul class="obj">
+        <li><a href="#ipo" style="--c:var(--in)"><small>OBJECTIVE 1</small><span>Input and output requirements of a computer problem</span></a></li>
+        <li><a href="#programs" style="--c:var(--pr)"><small>OBJECTIVE 2</small><span>Programs and programming languages</span></a></li>
+        <li><a href="#tools" style="--c:var(--out)"><small>OBJECTIVE 3</small><span>Various tools for problem solving</span></a></li>
+      </ul>
+    </section>
+
+    <!-- IPO -->
+    <section class="sec" id="ipo" data-title="Input, process, output">
+      <div class="sh"><span class="eb">01</span><h2>Input, Process, and Output</h2></div>
+      <p>Computers are used at airline reservation counters, shops, restaurants and many other places. At each of them a user enters some values and the computer generates an output, which is either displayed on the screen or printed on paper.</p>
+      <p>Take an airline reservation counter. You give your destination, the date and time of departure and the class in which you want to book. The executive enters this into a computer, and details about the availability of tickets are displayed on the screen.</p>
+      <h3>Phases</h3>
+      <p>The automated process is not carried out as one activity. It is broken into separate phases.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>1 · Input phase</h4><p>The flight requirements are keyed into the computer.</p></div>
+        <div class="card" style="--c:var(--pr)"><h4>2 · Process phase</h4><p>The requirement is processed to find out whether seats are available on that flight.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>3 · Output phase</h4><p>The result is displayed on the screen, showing the status of seat availability.</p></div>
+      </div>
+      <p>This cycle of activities performed by a computer is the <strong>Input-Process-Output (I-P-O) cycle</strong>.</p>
+
+      <h3>I-P-O cycle</h3>
+      <p>A computer has components such as a keyboard, a mouse, a monitor, a printer and a Central Processing Unit (CPU). Each takes part in one phase. Hover or tap a device to see where it belongs.</p>
+      <div class="lab ipo" id="ipoLab">
+        <span class="tag">Interactive · I-P-O cycle</span>
+        <div id="ipoMain"></div>
+        <div class="dev">
+          <div style="--c:var(--in)"><h4>Input</h4><div class="chips"><button class="chip" data-p="in" style="--c:var(--in)">Keyboard</button><button class="chip" data-p="in" style="--c:var(--in)">Mouse</button></div></div>
+          <div style="--c:var(--pr)"><h4>Process</h4><div class="chips"><button class="chip" data-p="pr" style="--c:var(--pr)">CPU</button><button class="chip" data-p="pr" style="--c:var(--pr)">Memory inside the CPU</button></div></div>
+          <div style="--c:var(--out)"><h4>Output</h4><div class="chips"><button class="chip" data-p="out" style="--c:var(--out)">Monitor</button><button class="chip" data-p="out" style="--c:var(--out)">Printer</button></div></div>
+        </div>
+      </div>
+
+      <div class="lab">
+        <span class="tag">Interactive · airline counter (simulated)</span>
+        <div class="row">
+          <label>Destination<select id="aDest"><option>Delhi</option><option>Bengaluru</option><option>Chennai</option><option>Kolkata</option></select></label>
+          <label>Date<input type="date" id="aDate" value="2026-12-20"></label>
+          <label>Class<select id="aClass"><option>Economy</option><option>Business</option></select></label>
+          <button class="btn go" id="aGo">Check seats</button>
+        </div>
+        <div class="sim">
+          <div class="ph" id="p-in" style="--c:var(--in)"><b>Input</b><span>Waiting for flight requirements</span></div>
+          <div class="ph" id="p-pr" style="--c:var(--pr)"><b>Process</b><span>–</span></div>
+          <div class="ph" id="p-out" style="--c:var(--out)"><b>Output</b><span>–</span></div>
+        </div>
+        <p class="k" style="margin:12px 0 0">Seat numbers here are made up for the demo. A real system would look them up.</p>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="sec" id="programs" data-title="Programs">
+      <div class="sh"><span class="eb">02</span><h2>Programs</h2></div>
+      <p>How does a computer know the steps to process reservation requests, calculate a shopping bill or generate a report card? It is not an all-knowing machine, and you do not need a separate computer for each job. It needs a <strong>program</strong>: a set of instructions that specify three things.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>The kind of input</h4><p>For reservations: flight date, flight time, class and destination.</p></div>
+        <div class="card" style="--c:var(--pr)"><h4>The processing</h4><p>Accepting the values, checking for availability of seats and displaying results.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>The kind of output</h4><p>The seat availability status.</p></div>
+      </div>
+      <p>For each job you want the computer to perform, you need a separate program. Instructions in a program can be of three kinds.</p>
+      <div class="lab" id="instLab">
+        <span class="tag">Interactive · kinds of instructions</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="seq">Sequential</button>
+          <button role="tab" aria-selected="false" data-t="dec">Decision making</button>
+          <button role="tab" aria-selected="false" data-t="it">Iterative</button>
+        </div>
+        <div role="tabpanel" data-p="seq">
+          <p><strong>Sequential:</strong> instructions that are executed one after the other.</p>
+          <ol class="steps" id="seqList"><li>Accept the flight details</li><li>Check seat availability</li><li>Display the result</li></ol>
+          <button class="btn" id="seqRun">Run in order</button>
+        </div>
+        <div role="tabpanel" data-p="dec" hidden>
+          <p><strong>Decision making:</strong> instructions that evaluate an expression (a relation or condition) first. Depending on whether it is true or false, control transfers to a particular statement.</p>
+          <label class="sw"><input type="checkbox" id="decSw" checked> seats_available is <code id="decVal">TRUE</code></label>
+          <div class="br"><div id="brT" class="on"><small>If TRUE</small>Display "Seats available"</div><div id="brF" class="no"><small>If FALSE</small>Display "Sold out"</div></div>
+        </div>
+        <div role="tabpanel" data-p="it" hidden>
+          <p><strong>Iterative:</strong> instructions that are executed repeatedly, depending on the value of an expression.</p>
+          <div class="row"><label>Passengers to check in<input type="number" id="itN" min="1" max="8" value="4"></label><button class="btn" id="itRun">Run loop</button></div>
+          <div class="out" id="itOut">Press Run loop.</div>
+        </div>
+      </div>
+      <p>A real-life problem consists of many small jobs, so you have a number of programs that together form an <strong>application</strong>. A payroll application that processes employee compensation and generates paychecks might have two programs:</p>
+      <ul class="plain"><li>Program to generate paychecks</li><li>Program to print reports</li></ul>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="sec" id="languages" data-title="Programming languages">
+      <div class="sh"><span class="eb">03</span><h2>Programming Languages</h2></div>
+      <p>A computer is made of electronic components, and each can be in an <strong>on</strong> state or an <strong>off</strong> state. On is represented by <code>1</code> and off by <code>0</code>. So a computer understands only 0s and 1s, and any instruction given to it must be a sequence of 0s and 1s. This two-digit system is called the <strong>machine language</strong>.</p>
+      <div class="lab">
+        <span class="tag">Interactive · build machine code</span>
+        <p style="margin-bottom:6px">Click the switches to turn bits on and off, or load a command from the chapter's table.</p>
+        <div class="bits" id="bits"></div>
+        <div class="big" id="bitStr">00000000</div>
+        <div class="out" id="bitInfo" style="margin:8px 0 14px"></div>
+        <div class="chips" style="gap:8px"><button class="btn" data-load="00000001">ADD</button><button class="btn" data-load="00000010">SUBTRACT</button><button class="btn" data-load="00100000">WRITE ON SCREEN</button><button class="btn" data-load="00000000">Clear</button></div>
+      </div>
+      <div class="tw"><table><thead><tr><th>Command</th><th>Machine code</th></tr></thead><tbody><tr><td>ADD</td><td class="m">00000001</td></tr><tr><td>SUBTRACT</td><td class="m">00000010</td></tr></tbody></table></div>
+      <p class="k" style="margin-top:-6px">Machine code of ADD and SUBTRACT commands</p>
+      <p>It is hard to remember instructions in machine language, so we use <strong>high-level programming languages</strong>. They are made of simple English words. To display output you type <code>WRITE ON SCREEN</code> and not <code>00100000</code>. C, C++ and Java are examples.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--accent)"><h4>Vocabulary → keywords</h4><p>Every language has a list of words with a specific meaning. In a programming language this list is the set of keywords.</p></div>
+        <div class="card" style="--c:var(--blue)"><h4>Grammar → syntax</h4><p>The rules for combining words into sentences. In a programming language the grammar is called the syntax.</p></div>
+      </div>
+    </section>
+
+    <!-- COMPILERS -->
+    <section class="sec" id="compilers" data-title="Compilers">
+      <div class="sh"><span class="eb">04</span><h2>Compilers</h2></div>
+      <p>Computers cannot directly interpret instructions written in a programming language. Think of a recipe written in a language you do not understand: you would get it translated before cooking. In the same way you need a translator to convert programming language instructions into machine language.</p>
+      <p>A <strong>compiler</strong> is a special program that processes the statements written in a particular programming language and converts them into machine language at one go. Like everything in the computer, it follows the I-P-O cycle: the program is the input, the conversion is the process, and the machine language is the output. This conversion is called <strong>compilation</strong>.</p>
+      <div class="lab">
+        <span class="tag">Interactive · compile a statement</span>
+        <div class="row">
+          <label>Source statement<select id="cSrc"><option value="00000001">ADD</option><option value="00000010">SUBTRACT</option><option value="00100000">WRITE ON SCREEN</option></select></label>
+          <label>Language<select id="cLang"><option>C</option><option>C++</option><option>Java</option></select></label>
+          <button class="btn go" id="cGo">Compile</button>
+        </div>
+        <div class="flow3">
+          <div id="cI" style="--c:var(--in)"><h5>Input</h5><code id="cIn">ADD</code></div><div class="ar">→</div>
+          <div id="cP" style="--c:var(--pr)"><h5>Process</h5><code id="cPr">C compiler</code></div><div class="ar">→</div>
+          <div id="cO" style="--c:var(--out)"><h5>Output</h5><code id="cOut">–</code></div>
+        </div>
+        <p class="k" style="margin:12px 0 0" id="cNote">For each programming language there is a different compiler.</p>
+      </div>
+      <p>For compiling a C program you need a C compiler, and likewise a Java program needs a Java compiler.</p>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="sec" id="tools" data-title="Problem-solving tools">
+      <div class="sh"><span class="eb">05</span><h2>Tools Used in Problem Solving</h2></div>
+      <p>A program is a set of instructions to solve a particular problem. Before writing one, you need to derive a procedure to solve the problem. That procedure can be represented with three tools.</p>
+      <div class="cols">
+        <a class="card" href="#algorithm" style="--c:var(--in)"><h4>Algorithm</h4><p>A sequence of well-defined steps.</p></a>
+        <a class="card" href="#flowchart" style="--c:var(--pr)"><h4>Flowchart</h4><p>A graphical representation of the algorithm.</p></a>
+        <a class="card" href="#pseudocode" style="--c:var(--out)"><h4>Pseudocode</h4><p>Readable, formally styled natural language.</p></a>
+      </div>
+    </section>
+
+    <!-- ALGORITHM -->
+    <section class="sec" id="algorithm" data-title="Algorithm">
+      <div class="sh"><span class="eb">06</span><h2>Algorithm</h2></div>
+      <p>An algorithm is a sequence of steps required to solve a problem: a list of well-defined instructions. According to D.E. Knuth, a pioneer in computer science, an algorithm has these characteristics. Open each to see it in the ATM example.</p>
+      <details><summary>It ends after a fixed number of steps</summary><div>The ATM algorithm has exactly 12 steps, from "Start the algorithm" to "End the algorithm".</div></details>
+      <details><summary>Each step clearly specifies the action to be performed</summary><div>"Insert/swipe your ATM card" leaves no doubt about what to do.</div></details>
+      <details><summary>The steps specify basic operations</summary><div>These include calculations, input/output operations and comparisons, such as pressing a button, entering a pin or checking the mute button.</div></details>
+      <details><summary>It accepts input data in a defined format before processing</summary><div>The inputs are the ATM card, the pin code number and the amount you want to withdraw.</div></details>
+      <details><summary>It generates one or more outputs after the input is processed</summary><div>The output is the amount, which is withdrawn. Output can be displayed or stored for future reference.</div></details>
+
+      <div class="lab" id="algLab">
+        <span class="tag">Interactive · step through an algorithm</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-a="atm">ATM withdrawal</button>
+          <button role="tab" aria-selected="false" data-a="tv">TV: no sound</button>
+          <button role="tab" aria-selected="false" data-a="prod">Product of two numbers</button>
+        </div>
+        <ol class="steps" id="algList"></ol>
+        <div class="row" style="margin:0"><button class="btn" id="algPrev">Back</button><button class="btn go" id="algNext">Next step</button><button class="btn" id="algAuto">Auto play</button><button class="btn" id="algReset">Reset</button></div>
+        <p class="k" id="algNote" style="margin:14px 0 0"></p>
+      </div>
+      <p>An algorithm follows the I-P-O cycle to solve a problem. For the ATM, the inputs are the card, the pin and the amount; they are accepted, the withdrawal is processed, and the amount, which is the output, is withdrawn. The television company's algorithm troubleshoots the "No sound" problem the same way, and the last example displays the product of two numbers.</p>
+      <div class="lab">
+        <span class="tag">Interactive · run the product algorithm</span>
+        <div class="row">
+          <label>First number<input type="number" id="pA" value="6"></label>
+          <label>Second number<input type="number" id="pB" value="7"></label>
+          <button class="btn go" id="pGo">Run</button>
+        </div>
+        <ol class="steps" id="pList"><li>Start the algorithm</li><li>Get the first number</li><li>Get the second number</li><li>Multiply the two numbers</li><li>Display the result</li><li>End the algorithm</li></ol>
+        <div class="out" id="pMem">first = ?   second = ?   result = ?</div>
+      </div>
+    </section>
+
+    <!-- FLOWCHART -->
+    <section class="sec" id="flowchart" data-title="Flowchart">
+      <div class="sh"><span class="eb">07</span><h2>Flowchart</h2></div>
+      <p>A flowchart is a graphical representation of an algorithm. It consists of a set of symbols, and each symbol represents a specific kind of activity. A typical problem accepts input, processes it and displays the output. The processing involves computations and decisions.</p>
+      <div class="lab">
+        <span class="tag">Interactive · flowcharts of two algorithms</span>
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-f="prod">Product of two numbers</button><button role="tab" aria-selected="false" data-f="tv">TV: no sound</button></div>
+        <div class="fc"><div id="fcSvg"></div><div><div class="info" id="fcInfo">Select any shape to see what it does.</div><div class="row" style="margin:14px 0 0"><button class="btn go" id="fcTrace">Trace the flow</button></div></div></div>
+      </div>
+      <h3>Symbols used</h3>
+      <div class="legend" id="legend"></div>
+      <p class="k" style="margin-top:10px">The chapter does not name the symbols. These are the standard flowchart conventions.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>Advantages</h4><ul class="plain" style="margin:0"><li>Help in analyzing problems effectively.</li><li>Act as a guide during program development.</li><li>Help easy debugging of logical errors.</li></ul></div>
+        <div class="card" style="--c:var(--out)"><h4>Disadvantages</h4><ul class="plain" style="margin:0"><li>A lengthy flowchart may extend over multiple pages, which reduces readability.</li><li>Drawing one with any graphical tool is time consuming.</li><li>A change to a single step may mean redrawing the entire flowchart.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- PSEUDOCODE -->
+    <section class="sec" id="pseudocode" data-title="Pseudocode">
+      <div class="sh"><span class="eb">08</span><h2>Pseudocode</h2></div>
+      <p>Pseudocode is a detailed yet readable description of what an algorithm must do, expressed in a formally styled natural language rather than in a programming language. It is used as an initial step in developing a program and gives programmers a detailed template for writing instructions in a specific language.</p>
+      <p>Here is the product algorithm in three forms. Hover a row to follow one step across them.</p>
+      <div class="tw"><table><thead><tr><th>Algorithm</th><th>Pseudocode</th><th>Python (example)</th></tr></thead><tbody>
+        <tr class="al"><td>Step 1: Start the algorithm</td><td class="m">BEGIN</td><td class="m"># program starts</td></tr>
+        <tr class="al"><td>Step 2: Get the first number</td><td class="m">INPUT first</td><td class="m">first = float(input())</td></tr>
+        <tr class="al"><td>Step 3: Get the second number</td><td class="m">INPUT second</td><td class="m">second = float(input())</td></tr>
+        <tr class="al"><td>Step 4: Multiply the two numbers</td><td class="m">result = first × second</td><td class="m">result = first * second</td></tr>
+        <tr class="al"><td>Step 5: Display the result</td><td class="m">DISPLAY result</td><td class="m">print(result)</td></tr>
+        <tr class="al"><td>Step 6: End the algorithm</td><td class="m">END</td><td class="m"># program ends</td></tr>
+      </tbody></table></div>
+      <p class="k" style="margin-top:-6px">The pseudocode keywords and the Python column are examples of mine. The chapter gives no pseudocode sample.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>Advantages</h4><ul class="plain" style="margin:0"><li>Easy and fast to write, as it uses English-like statements.</li><li>Needs no rewriting if steps change, because each step is independent of the other.</li><li>Converts to a program in any language, since both are sequential statements using a defined set of keywords.</li></ul></div>
+        <div class="card" style="--c:var(--out)"><h4>Limitations</h4><ul class="plain" style="margin:0"><li>No graphical representation, so complex logic can be hard to follow.</li><li>Too many nested conditions are hard to understand.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="sec" id="compare" data-title="Side by side">
+      <div class="sh"><span class="eb">09</span><h2>The Three Tools Side by Side</h2></div>
+      <div class="tw"><table><thead><tr><th></th><th>Algorithm</th><th>Flowchart</th><th>Pseudocode</th></tr></thead><tbody>
+        <tr><th>What it is</th><td>A sequence of well-defined steps</td><td>A graphical representation of an algorithm</td><td>A readable description in formally styled natural language</td></tr>
+        <tr><th>Made of</th><td>Numbered steps</td><td>A set of symbols</td><td>Sequential statements with defined keywords</td></tr>
+        <tr><th>Strength</th><td>Follows the I-P-O cycle clearly</td><td>Easy to analyze and debug logic</td><td>Fast to write; close to a real program</td></tr>
+        <tr><th>Weakness</th><td colspan="3" style="color:var(--muted)">Flowcharts are slow to draw and redraw. Pseudocode lacks pictures and gets hard with many nested conditions.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <!-- EXERCISES -->
+    <section class="sec" id="exercises" data-title="Exercises">
+      <div class="sh"><span class="eb">10</span><h2>Exercises</h2></div>
+      <p>Write your own algorithm first. Your text is saved in this browser. Then test the idea and compare with a sample solution.</p>
+      <div class="ex" id="ex1"><h3><span>Exercise 1</span></h3><p>Write an algorithm to accept two numbers, divide the first number by the second, and display their quotient.</p>
+        <textarea id="n1" placeholder="Step 1: Start the algorithm&#10;Step 2: ..." aria-label="Your algorithm for exercise 1"></textarea>
+        <div class="try"><label>First<input type="number" id="e1a" value="20"></label><label>Second<input type="number" id="e1b" value="4"></label><button class="btn" id="e1go">Test</button><span class="out" id="e1o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the algorithm.</li><li>Get the first number.</li><li>Get the second number.</li><li>Divide the first number by the second.</li><li>Display the quotient.</li><li>End the algorithm.</li></ol><p class="k" style="margin-top:8px">Extra: a second number of 0 cannot be a divisor, so a careful algorithm would check for it before dividing.</p></div></details></div>
+      <div class="ex" id="ex2"><h3><span>Exercise 2</span></h3><p>Write an algorithm that accepts distance in kilometers, converts it into meters, and then displays the result.</p><p class="hint"><strong>Hint:</strong> Distance in meters = Distance in kilometers * 1000</p>
+        <textarea id="n2" placeholder="Step 1: Start the algorithm&#10;Step 2: ..." aria-label="Your algorithm for exercise 2"></textarea>
+        <div class="try"><label>Kilometers<input type="number" id="e2a" value="2.5"></label><button class="btn" id="e2go">Test</button><span class="out" id="e2o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the algorithm.</li><li>Get the distance in kilometers.</li><li>Multiply the distance by 1000 to get meters.</li><li>Display the distance in meters.</li><li>End the algorithm.</li></ol></div></details></div>
+      <div class="ex" id="ex3"><h3><span>Exercise 3</span></h3><p>Write an algorithm that accepts five numbers and displays the sum and average of the numbers.</p>
+        <textarea id="n3" placeholder="Step 1: Start the algorithm&#10;Step 2: ..." aria-label="Your algorithm for exercise 3"></textarea>
+        <div class="try" id="e3in"><label>1<input type="number" value="12"></label><label>2<input type="number" value="8"></label><label>3<input type="number" value="15"></label><label>4<input type="number" value="5"></label><label>5<input type="number" value="10"></label><button class="btn" id="e3go">Test</button><span class="out" id="e3o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the algorithm.</li><li>Get the five numbers.</li><li>Add the five numbers to get the sum.</li><li>Divide the sum by 5 to get the average.</li><li>Display the sum and the average.</li><li>End the algorithm.</li></ol></div></details></div>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="sec" id="summary" data-title="Summary and quiz">
+      <div class="sh"><span class="eb">11</span><h2>Summary and Quiz</h2></div>
+      <p>In this chapter, you learned that:</p>
+      <ul class="sum" id="sumList"></ul>
+      <h3>Check yourself</h3>
+      <div id="quiz"></div>
+      <div class="score"><span id="score">Score: 0 / 10</span><button class="btn" id="qReset">Retry quiz</button></div>
+      <div class="foot"><span>Day 1 · Chapter 1</span><span>Day 2 notes can be added when you share them.</span></div>
+    </section>
+  </div>
+  <div class="dayview" data-day="2" id="d2" hidden>
+    <section class="hero" id="d2-intro" data-title="Overview">
+      <div class="eb">DAY 2 · ALGORITHM</div>
+      <h1>Writing <strong>Algorithms</strong></h1>
+      <p class="lead">An algorithm is a list of steps that solves a problem. These notes show how to write one in a fixed format, from describing yourself to calculating interest and checking eligibility with a decision. Each algorithm can be run with your own inputs.</p>
+      <ul class="obj">
+        <li><a href="#d2-seq" style="--c:var(--in)"><small>PART 1</small><span>Sequential algorithms: five worked examples</span></a></li>
+        <li><a href="#d2-dec" style="--c:var(--pr)"><small>PART 2</small><span>Decision algorithms: pass or fail, delivery, voting</span></a></li>
+        <li><a href="#d2-practice" style="--c:var(--out)"><small>PART 3</small><span>Practice problems and a quiz</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="d2-format" data-title="How to write one">
+      <div class="sh"><span class="eb">01</span><h2>The Format of an Algorithm</h2></div>
+      <p>Every algorithm in these notes uses the same frame. It opens with <strong>Start the Algorithm</strong>, closes with <strong>End of Algorithm</strong>, and each step in between does one thing. This is the I-P-O cycle from Day 1 written as steps.</p>
+      <div class="lab">
+        <span class="tag">Example · addition of two numbers, labelled</span>
+        <ol class="steps" style="margin:0">
+          <li><span><strong>Step 1:</strong> Start the Algorithm</span><span class="t ctl">Start</span></li>
+          <li><span><strong>Step 2:</strong> Enter two numbers</span><span class="t in">Input</span></li>
+          <li><span><strong>Step 3:</strong> Calculate the sum of two numbers</span><span class="t pr">Process</span></li>
+          <li><span><strong>Step 4:</strong> Display the sum as result</span><span class="t out">Output</span></li>
+          <li><span><strong>Step 5:</strong> End of Algorithm</span><span class="t ctl">End</span></li>
+        </ol>
+      </div>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>Start and end</h4><p>Always begin with "Start the Algorithm" and finish with "End of Algorithm".</p></div>
+        <div class="card" style="--c:var(--pr)"><h4>One action per step</h4><p>Enter, calculate, store or display. Say what is stored, such as "store it in meters".</p></div>
+        <div class="card" style="--c:var(--accent)"><h4>Decisions use "go to"</h4><p>"If condition, then go to step X; else go to step Y" sends control to another step.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="d2-seq" data-title="Sequential algorithms">
+      <div class="sh"><span class="eb">02</span><h2>Sequential Algorithms</h2></div>
+      <p>The steps run one after the other, from first to last. Pick an algorithm, change the inputs and press Run. The highlighted step is the one being executed, and the box below shows what is stored.</p>
+      <div class="lab" id="seqLab">
+        <span class="tag">Interactive · run each algorithm</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="me">Describe myself</button>
+          <button role="tab" aria-selected="false" data-t="add">Addition</button>
+          <button role="tab" aria-selected="false" data-t="km">Km to meters</button>
+          <button role="tab" aria-selected="false" data-t="si">Simple interest</button>
+          <button role="tab" aria-selected="false" data-t="pct">Total &amp; percentage</button>
+        </div>
+        <div id="seqPanels"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="d2-dec" data-title="Decision algorithms">
+      <div class="sh"><span class="eb">03</span><h2>Decision Algorithms</h2></div>
+      <p>A decision step tests a condition. If it is true control goes to one step, otherwise to another, so some steps are skipped. Watch the skipped steps turn faint when you run these.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>If condition is true</h4><p>Go to the step that displays the first result, then jump to the last step.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>Else</h4><p>Go to the step that displays the other result.</p></div>
+      </div>
+      <div class="lab" id="decLab">
+        <span class="tag">Interactive · try values on both sides of the limit</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="pf">Pass or fail</button>
+          <button role="tab" aria-selected="false" data-t="fd">Free delivery</button>
+          <button role="tab" aria-selected="false" data-t="vt">Voting</button>
+        </div>
+        <div id="decPanels"></div>
+      </div>
+      <div class="note"><b>Check the voting rule.</b> The notes say "age is greater than 18", so a person aged exactly 18 is shown as not eligible. In India the minimum voting age is 18, so the usual condition is "greater than or equal to 18". Use the rule selector above to compare both.</div>
+    </section>
+
+    <section class="sec" id="d2-compare" data-title="All eight at a glance">
+      <div class="sh"><span class="eb">04</span><h2>All Eight at a Glance</h2></div>
+      <div class="tw"><table><thead><tr><th>Algorithm</th><th>Kind</th><th>Input</th><th>Process</th><th>Output</th></tr></thead><tbody>
+        <tr><td>Describe myself</td><td>Sequential</td><td>Name, qualification</td><td>None, just statements</td><td>Your introduction</td></tr>
+        <tr><td>Addition</td><td>Sequential</td><td>Two numbers</td><td>Sum</td><td>Sum</td></tr>
+        <tr><td>Km to meters</td><td>Sequential</td><td>Distance in km</td><td class="m">km × 1000</td><td>Distance in meters</td></tr>
+        <tr><td>Simple interest</td><td>Sequential</td><td>Principal, rate, years</td><td class="m">P × N × R / 100</td><td>Simple interest</td></tr>
+        <tr><td>Total &amp; percentage</td><td>Sequential</td><td>Marks of all subjects</td><td class="m">total, then total / out of × 100</td><td>Total and percentage</td></tr>
+        <tr><td>Pass or fail</td><td>Decision</td><td>Percentage</td><td class="m">percentage ≥ 35 ?</td><td>Pass or Fail</td></tr>
+        <tr><td>Free delivery</td><td>Decision</td><td>Price</td><td class="m">price ≥ 500 ?</td><td>Free or Paid delivery</td></tr>
+        <tr><td>Voting</td><td>Decision</td><td>Age</td><td class="m">age &gt; 18 ?</td><td>Eligible or Not Eligible</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="sec" id="d2-practice" data-title="Practice">
+      <div class="sh"><span class="eb">05</span><h2>Practice</h2></div>
+      <p>These three problems are my own additions, in the same style as the notes. Write the steps yourself first. Your text is saved in this browser.</p>
+      <div class="ex"><h3><span>Problem 1</span></h3><p>Write an algorithm that accepts the length and breadth of a rectangle and displays its area.</p>
+        <textarea id="n21" placeholder="Step 1: Start the Algorithm&#10;Step 2: ..." aria-label="Your algorithm for problem 1"></textarea>
+        <div class="try"><label>Length<input type="number" id="x1a" value="7"></label><label>Breadth<input type="number" id="x1b" value="4"></label><button class="btn" id="x1go">Test</button><span class="out" id="x1o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the Algorithm</li><li>Enter the length and breadth</li><li>Multiply the length by the breadth and store it as area</li><li>Display the area as result</li><li>End of Algorithm</li></ol></div></details></div>
+      <div class="ex"><h3><span>Problem 2</span></h3><p>Write an algorithm that accepts a number and displays whether it is Even or Odd.</p><p class="hint"><strong>Hint:</strong> A number is even when dividing it by 2 leaves remainder 0.</p>
+        <textarea id="n22" placeholder="Step 1: Start the Algorithm&#10;Step 2: ..." aria-label="Your algorithm for problem 2"></textarea>
+        <div class="try"><label>Number<input type="number" id="x2a" value="17"></label><button class="btn" id="x2go">Test</button><span class="out" id="x2o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the Algorithm</li><li>Enter the number</li><li>If the remainder of the number divided by 2 is 0, then go to step 4; else go to step 5</li><li>Display "Even" and go to step 6</li><li>Display "Odd"</li><li>End of Algorithm</li></ol></div></details></div>
+      <div class="ex"><h3><span>Problem 3</span></h3><p>Write an algorithm that converts a temperature from Celsius to Fahrenheit.</p><p class="hint"><strong>Hint:</strong> Fahrenheit = Celsius * 9 / 5 + 32</p>
+        <textarea id="n23" placeholder="Step 1: Start the Algorithm&#10;Step 2: ..." aria-label="Your algorithm for problem 3"></textarea>
+        <div class="try"><label>Celsius<input type="number" id="x3a" value="37"></label><button class="btn" id="x3go">Test</button><span class="out" id="x3o"></span></div>
+        <details class="sol"><summary>Sample solution</summary><div><ol><li>Start the Algorithm</li><li>Enter the temperature in Celsius</li><li>Multiply Celsius by 9, divide by 5 and add 32, then store it as Fahrenheit</li><li>Display the temperature in Fahrenheit as output</li><li>End of Algorithm</li></ol></div></details></div>
+    </section>
+
+    <section class="sec" id="d2-summary" data-title="Summary and quiz">
+      <div class="sh"><span class="eb">06</span><h2>Summary and Quiz</h2></div>
+      <ul class="sum" id="sumList2"></ul>
+      <h3>Check yourself</h3>
+      <div id="quiz2"></div>
+      <div class="score"><span id="score2">Score: 0 / 8</span><button class="btn" id="qReset2">Retry quiz</button></div>
+      <div class="foot"><span>Day 2 · Algorithm</span><span>Day 3 notes can be added when you share them.</span></div>
+    </section>
+  </div>
+  </main>
+</div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let uid=0;
+
+/* tabs */
+function tabs(root,onPick){
+  const btns=$$('[role=tab]',root), panels=$$('[role=tabpanel]',root);
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-selected',x===b));
+    const key=b.dataset.t||b.dataset.a||b.dataset.f;
+    panels.forEach(p=>p.hidden=p.dataset.p!==key);
+    if(onPick)onPick(key);
+  }));
+}
+
+/* IPO diagram */
+function ipoSvg(){
+  const u=++uid;
+  return `<svg viewBox="0 0 640 210" role="img" aria-label="Input, process and output boxes joined by arrows, with a feedback loop from output back to input">
+  <defs><marker id="ah${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#84838e"/></marker></defs>
+  <g class="ipo-n n-in"><rect x="10" y="40" width="150" height="56" rx="14"/><text x="85" y="68">Input</text></g>
+  <path class="ipo-l" d="M160 68H240" marker-end="url(#ah${u})"/>
+  <g class="ipo-n n-pr"><rect x="245" y="40" width="150" height="56" rx="14"/><text x="320" y="68">Process</text></g>
+  <path class="ipo-l" d="M395 68H475" marker-end="url(#ah${u})"/>
+  <g class="ipo-n n-out"><rect x="480" y="40" width="150" height="56" rx="14"/><text x="555" y="68">Output</text></g>
+  <path class="ipo-l" d="M555 96V170H85V100" marker-end="url(#ah${u})"/>
+  <text class="ipo-t" x="320" y="190">The I-P-O cycle</text></svg>`;
+}
+$('#heroIpo').innerHTML=ipoSvg();
+$('#ipoMain').innerHTML=ipoSvg();
+const lab=$('#ipoLab');
+function setPhase(p){$$('.ipo-n',lab).forEach(n=>n.classList.toggle('on',p&&n.classList.contains('n-'+p)))}
+$$('.chip',lab).forEach(c=>{
+  ['mouseenter','focus'].forEach(e=>c.addEventListener(e,()=>setPhase(c.dataset.p)));
+  ['mouseleave','blur'].forEach(e=>c.addEventListener(e,()=>setPhase(null)));
+  c.addEventListener('click',()=>setPhase(c.dataset.p));
+});
+
+/* airline sim */
+const avail=(d,c)=>{let h=0;for(const ch of d+c)h=(h*31+ch.charCodeAt(0))%97;return h%5===0?0:(h%40)+3};
+let busy=false;
+$('#aGo').onclick=async()=>{
+  if(busy)return;busy=true;$('#aGo').disabled=true;
+  const d=$('#aDest').value,c=$('#aClass').value,dt=$('#aDate').value||'(no date)';
+  const set=(k,t)=>{$$('.ph').forEach(x=>x.classList.remove('on'));const e=$('#p-'+k);e.classList.add('on');$('span',e).textContent=t;setPhase(k)};
+  $('#p-pr span').textContent='–';$('#p-out span').textContent='–';
+  set('in',`Keyed in: ${d} · ${dt} · ${c}`);await sleep(900);
+  set('pr','Checking seat availability on this flight…');await sleep(1100);
+  const n=avail(d,c);
+  set('out',n?`${n} seats available in ${c}`:`No seats available in ${c}`);await sleep(700);
+  setPhase(null);busy=false;$('#aGo').disabled=false;
+};
+
+/* instruction tabs */
+tabs($('#instLab'));
+$('#seqRun').onclick=async function(){
+  this.disabled=true;const li=$$('#seqList li');li.forEach(x=>x.className='');
+  for(const x of li){x.className='cur';await sleep(700);x.className='done'}
+  this.disabled=false;
+};
+$('#decSw').onchange=function(){
+  $('#decVal').textContent=this.checked?'TRUE':'FALSE';
+  $('#brT').classList.toggle('on',this.checked);$('#brF').classList.toggle('on',!this.checked);
+};
+$('#brT').classList.add('on');
+let itBusy=false;
+$('#itRun').onclick=async()=>{
+  if(itBusy)return;itBusy=true;
+  const n=Math.max(1,Math.min(8,+$('#itN').value||1)),o=$('#itOut');o.textContent='';
+  for(let i=1;i<=n;i++){o.textContent+=`passenger ${i} ≤ ${n}? true → check in passenger ${i}\n`;o.style.whiteSpace='pre-wrap';await sleep(450)}
+  o.textContent+=`passenger ${n+1} ≤ ${n}? false → loop stops`;itBusy=false;
+};
+
+/* bits */
+const bitsEl=$('#bits'),state=Array(8).fill(0);
+const CMD={'00000001':'ADD','00000010':'SUBTRACT','00100000':'WRITE ON SCREEN'};
+state.forEach((_,i)=>{
+  const b=document.createElement('button');b.className='bit';b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Bit '+(7-i));
+  b.innerHTML='0<small>'+(7-i)+'</small>';
+  b.onclick=()=>{state[i]^=1;drawBits()};bitsEl.append(b);
+});
+function drawBits(){
+  $$('.bit',bitsEl).forEach((b,i)=>{b.setAttribute('aria-pressed',!!state[i]);b.firstChild.textContent=state[i]});
+  const s=state.join('');$('#bitStr').textContent=s;
+  $('#bitInfo').textContent=CMD[s]?`= ${CMD[s]} (decimal ${parseInt(s,2)})`:(s==='00000000'?'All off. Every component is in the off state.':`Decimal ${parseInt(s,2)}. Not one of the commands in the chapter's table.`);
+}
+$$('[data-load]').forEach(b=>b.onclick=()=>{[...b.dataset.load].forEach((c,i)=>state[i]=+c);drawBits()});
+drawBits();
+
+/* compiler */
+const NAMES={'00000001':'ADD','00000010':'SUBTRACT','00100000':'WRITE ON SCREEN'};
+let cBusy=false;
+function cSync(){const l=$('#cLang').value;$('#cIn').textContent=NAMES[$('#cSrc').value];$('#cPr').textContent=l+' compiler'}
+$('#cSrc').onchange=$('#cLang').onchange=()=>{cSync();$('#cOut').textContent='–';$('#cNote').textContent=`A program in ${$('#cLang').value} needs a ${$('#cLang').value} compiler.`};
+$('#cGo').onclick=async()=>{
+  if(cBusy)return;cBusy=true;cSync();$('#cOut').textContent='–';
+  const set=id=>['cI','cP','cO'].forEach(x=>$('#'+x).classList.toggle('on',x===id));
+  set('cI');await sleep(600);set('cP');await sleep(900);
+  set('cO');$('#cOut').textContent=$('#cSrc').value;await sleep(900);set(null);cBusy=false;
+};
+
+/* algorithm stepper */
+const ALG={
+  atm:{steps:['Start the algorithm.','Go to any local ATM.','Insert/swipe your ATM card.','Press the language button that you want to choose.','Enter the pin code number.','Press the account type (Savings or Current) button from which you want to withdraw the money.','Press the cash withdrawal button.','Enter the amount you want to withdraw.','Collect the amount from the ATM machine.','Collect the statement from the ATM machine.','Collect your ATM card.','End the algorithm.'],tags:{3:['in','Input'],5:['in','Input'],8:['in','Input'],9:['out','Output']},note:'Inputs: the ATM card, the pin code number and the amount. Output: the amount withdrawn.'},
+  tv:{steps:['Start the algorithm.','Ensure that the Mute button is not pressed.','Ensure that the desired volume is set.','If sound is still inaudible, call the television engineer.','End the algorithm.'],tags:{},note:'A television company may give this algorithm in the manual to troubleshoot the "No sound" problem.'},
+  prod:{steps:['Start the algorithm.','Get the first number.','Get the second number.','Multiply the two numbers.','Display the result.','End the algorithm.'],tags:{2:['in','Input'],3:['in','Input'],4:['pr','Process'],5:['out','Output']},note:'An algorithm that displays the product of two numbers.'}
+};
+let aKey='atm',aIdx=-1,aTimer=null;
+function algDraw(){
+  const a=ALG[aKey];
+  $('#algList').innerHTML=a.steps.map((s,i)=>{const t=a.tags[i+1];return `<li class="${i<aIdx?'done':i===aIdx?'cur':''}"><span><strong>Step ${i+1}:</strong> ${s}</span>${t?`<span class="t ${t[0]}">${t[1]}</span>`:''}</li>`}).join('');
+  $('#algNote').textContent=a.note;
+  $('#algPrev').disabled=aIdx<0;$('#algNext').disabled=aIdx>=a.steps.length;
+  const cur=$('#algList .cur');if(cur&&aIdx>0)cur.scrollIntoView({block:'nearest'});
+}
+function algStop(){clearInterval(aTimer);aTimer=null;$('#algAuto').textContent='Auto play'}
+tabs($('#algLab'),k=>{algStop();aKey=k;aIdx=-1;algDraw()});
+$('#algNext').onclick=()=>{aIdx=Math.min(ALG[aKey].steps.length,aIdx+1);algDraw()};
+$('#algPrev').onclick=()=>{aIdx=Math.max(-1,aIdx-1);algDraw()};
+$('#algReset').onclick=()=>{algStop();aIdx=-1;algDraw()};
+$('#algAuto').onclick=()=>{
+  if(aTimer){algStop();return}
+  if(aIdx>=ALG[aKey].steps.length)aIdx=-1;
+  $('#algAuto').textContent='Pause';
+  aTimer=setInterval(()=>{aIdx++;algDraw();if(aIdx>=ALG[aKey].steps.length)algStop()},800);
+};
+algDraw();
+
+/* product runner */
+let pBusy=false;
+$('#pGo').onclick=async()=>{
+  if(pBusy)return;pBusy=true;
+  const a=+$('#pA').value,b=+$('#pB').value,li=$$('#pList li'),m=$('#pMem');
+  li.forEach(x=>x.className='');let f='?',s='?',r='?';
+  const show=()=>m.textContent=`first = ${f}   second = ${s}   result = ${r}`;show();
+  for(let i=0;i<li.length;i++){
+    li[i].className='cur';
+    if(i===1)f=a;if(i===2)s=b;if(i===3)r=a*b;
+    show();await sleep(650);li[i].className='done';
+  }
+  m.textContent+=`\nOutput displayed: ${r}`;m.style.whiteSpace='pre-wrap';pBusy=false;
+};
+
+/* flowcharts */
+const COL={t:'var(--muted)',io:'var(--in)',o:'var(--out)',p:'var(--pr)',d:'var(--accent)'};
+function shape(n){
+  const c=COL[n.k],cx=180,w=n.w||170,h=n.h||44;
+  let s;
+  if(n.k==='t')s=`<rect class="sh2" x="${cx-60}" y="${n.y}" width="120" height="${h}" rx="22"/>`;
+  else if(n.k==='io'||n.k==='o')s=`<polygon class="sh2" points="${cx-w/2+14},${n.y} ${cx+w/2},${n.y} ${cx+w/2-14},${n.y+h} ${cx-w/2},${n.y+h}"/>`;
+  else if(n.k==='p')s=`<rect class="sh2" x="${cx-w/2}" y="${n.y}" width="${w}" height="${h}" rx="3"/>`;
+  else s=`<polygon class="sh2" points="${cx},${n.y} ${cx+95},${n.y+h/2} ${cx},${n.y+h} ${cx-95},${n.y+h/2}"/>`;
+  return `<g class="fn" tabindex="0" role="button" aria-label="${n.t}" data-i="${n.i}" style="--c:${c}">${s}<text x="${cx}" y="${n.y+h/2}">${n.t}</text></g>`;
+}
+const FC={
+  prod:{vb:'0 0 360 480',nodes:[
+    {k:'t',y:20,t:'Start',d:'<b>Start.</b> Corresponds to Step 1, Start the algorithm.'},
+    {k:'io',y:100,t:'Get first number',d:'<b>Input.</b> Step 2: the first number is accepted. This is the input phase.'},
+    {k:'io',y:180,t:'Get second number',d:'<b>Input.</b> Step 3: the second number is accepted.'},
+    {k:'p',y:260,t:'Multiply the numbers',d:'<b>Process.</b> Step 4: the computation happens here. This is the process phase.'},
+    {k:'o',y:340,t:'Display result',d:'<b>Output.</b> Step 5: the product is displayed. This is the output phase.'},
+    {k:'t',y:420,t:'End',d:'<b>End.</b> Step 6, End the algorithm.'}],
+    edges:['M180 64V100','M180 144V180','M180 224V260','M180 304V340','M180 384V420'],labels:[]},
+  tv:{vb:'0 0 400 540',nodes:[
+    {k:'t',y:16,t:'Start',d:'<b>Start.</b> Step 1 of the television algorithm.'},
+    {k:'p',y:90,t:'Mute button not pressed',w:190,d:'<b>Process.</b> Step 2: make sure the Mute button is not pressed.'},
+    {k:'p',y:170,t:'Desired volume set',w:190,d:'<b>Process.</b> Step 3: make sure the desired volume is set.'},
+    {k:'d',y:250,h:80,t:'Sound audible?',d:'<b>Decision.</b> Step 4 begins with "if sound is still inaudible". A condition is evaluated, and control goes one of two ways. This is a decision-making instruction.'},
+    {k:'p',y:380,t:'Call TV engineer',w:190,d:'<b>Process.</b> Only reached when the sound is still inaudible.'},
+    {k:'t',y:470,t:'End',d:'<b>End.</b> Step 5. Both branches finish here.'}],
+    edges:['M180 60V90','M180 134V170','M180 214V250','M180 330V380','M180 424V470','M275 290H360V492H240'],
+    labels:[{x:288,y:282,t:'Yes'},{x:190,y:358,t:'No'}]}
+};
+let fKey='prod',fBusy=false;
+function fcDraw(){
+  const f=FC[fKey];f.nodes.forEach((n,i)=>n.i=i);const u=++uid;
+  $('#fcSvg').innerHTML=`<svg viewBox="${f.vb}" role="group" aria-label="Flowchart"><defs><marker id="fa${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#84838e"/></marker></defs>${f.edges.map(e=>`<path class="fe" d="${e}" marker-end="url(#fa${u})"/>`).join('')}${f.labels.map(l=>`<text class="fl" x="${l.x}" y="${l.y}">${l.t}</text>`).join('')}${f.nodes.map(shape).join('')}</svg>`;
+  $('#fcInfo').innerHTML='Select any shape to see what it does.';
+  $$('.fn').forEach(g=>{
+    const pick=()=>{$$('.fn').forEach(x=>x.classList.toggle('on',x===g));$('#fcInfo').innerHTML=f.nodes[+g.dataset.i].d};
+    g.addEventListener('click',pick);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+  });
+}
+tabs($('#flowchart .lab'),k=>{fKey=k;fcDraw()});
+$('#fcTrace').onclick=async()=>{
+  if(fBusy)return;fBusy=true;const g=$$('.fn'),f=FC[fKey];
+  const order=fKey==='tv'?[0,1,2,3,4,5]:g.map((_,i)=>i);
+  for(const i of order){g.forEach(x=>x.classList.remove('on'));g[i].classList.add('on');$('#fcInfo').innerHTML=f.nodes[i].d;await sleep(900)}
+  fBusy=false;
+};
+fcDraw();
+$('#legend').innerHTML=[
+ ['Start / End','<rect x="8" y="8" width="68" height="24" rx="12" stroke="#84838e"/>'],
+ ['Input / Output','<polygon points="20,8 76,8 64,32 8,32" stroke="#6fd69c"/>'],
+ ['Process','<rect x="8" y="8" width="68" height="24" rx="2" stroke="#f2c75c"/>'],
+ ['Decision','<polygon points="42,4 78,20 42,36 6,20" stroke="#a79bff"/>']
+].map(([n,s])=>`<div><svg viewBox="0 0 84 40" aria-hidden="true">${s}</svg>${n}</div>`).join('');
+
+/* exercises */
+[['n1'],['n2'],['n3']].forEach(([id])=>{const t=$('#'+id);t.value=store.get('p1-'+id,'');t.addEventListener('input',()=>store.set('p1-'+id,t.value))});
+const num=v=>Number.isFinite(v)?+v.toFixed(6):v;
+$('#e1go').onclick=()=>{const a=+$('#e1a').value,b=+$('#e1b').value;$('#e1o').textContent=b===0?'Cannot divide by zero':`Quotient = ${num(a/b)}`};
+$('#e2go').onclick=()=>{$('#e2o').textContent=`${num(+$('#e2a').value*1000)} meters`};
+$('#e3go').onclick=()=>{const v=$$('#e3in input').map(i=>+i.value),s=v.reduce((x,y)=>x+y,0);$('#e3o').textContent=`Sum = ${num(s)}, Average = ${num(s/5)}`};
+
+/* summary + quiz */
+const SUM=['The cycle of activities performed by a computer follows the I-P-O cycle.','A set of instructions to perform a particular job is called a program.','In a computer, everything is represented as a combination of on and off states.','The on state is represented by 1 and the off state by 0.','A high-level programming language consists of a set of instructions.','The language that the computer understands is called the machine language.','A compiler is a special program that converts the instructions given in a high-level programming language into machine language.','An algorithm is a sequence of steps required to solve a problem.','A flowchart is a graphical representation of the steps to be followed for solving a problem.','Pseudocode is a detailed yet readable description of what an algorithm must do, expressed in a formally styled natural language rather than in a programming language.'];
+$('#sumList').innerHTML=SUM.map((s,i)=>`<li style="--c:${['var(--in)','var(--pr)','var(--out)'][i%3]}">${s}</li>`).join('');
+const QS=[
+ ['The cycle of activities performed by a computer is called the','I-P-O cycle',['Boot cycle','Compile cycle','Fetch-store loop'],'Input, process and output make up the I-P-O cycle.'],
+ ['Which of these is used in the output phase?','Monitor',['Keyboard','Mouse','CPU'],'The monitor and printer are output devices. The keyboard and mouse are for input, and the CPU and memory process.'],
+ ['Instructions executed repeatedly depending on a condition are','Iterative',['Sequential','Decision making','Compiled'],'Iterative instructions repeat while an expression holds.'],
+ ['A computer directly understands only','0s and 1s',['English words','Flowcharts','Pseudocode'],'On is 1 and off is 0, so instructions must be sequences of 0s and 1s.'],
+ ['In the chapter, the machine code for ADD is','00000001',['00000010','00100000','11111111'],'SUBTRACT is 00000010. 00100000 was the example given for WRITE ON SCREEN.'],
+ ['A compiler converts','high-level language into machine language',['machine language into English','an algorithm into a flowchart','output into input'],'It converts the whole program into machine language at one go.'],
+ ['Which is NOT a characteristic of an algorithm given by Knuth?','It runs forever until stopped',['It ends after a fixed number of steps','It accepts input in a defined format','It generates one or more outputs'],'An algorithm must end after a fixed number of steps.'],
+ ['A graphical representation of an algorithm is a','flowchart',['pseudocode','compiler','program'],'A flowchart uses symbols to show the steps.'],
+ ['A disadvantage of a flowchart is that','a change to one step may mean redrawing it all',['it cannot help with debugging','it cannot show an algorithm','it needs a compiler'],'It is also time consuming to draw and long ones are hard to read.'],
+ ['An advantage of pseudocode is that','it needs no rewriting when steps change',['it is graphical','it runs on a computer directly','it avoids all keywords'],'Each step is independent of the others, so changes need no rewriting.']
+];
+let qScore=0,qDone=0;
+function quiz(){
+  qScore=0;qDone=0;$('#score').textContent='Score: 0 / '+QS.length;
+  $('#quiz').innerHTML=QS.map((q,i)=>{
+    const opts=[q[1],...q[2]].map((t,j)=>({t,ok:j===0})).sort((a,b)=>(a.t.length*7+i)%5-(b.t.length*7+i)%5);
+    return `<div class="q" data-i="${i}"><h4><span>Q${i+1}</span>${q[0]}</h4><div class="opts">${opts.map(o=>`<button type="button" data-ok="${o.ok}">${o.t}</button>`).join('')}</div><p class="why">${q[3]}</p></div>`;
+  }).join('');
+  $$('.q').forEach(box=>$$('button',box).forEach(b=>b.onclick=()=>{
+    if(box.classList.contains('done'))return;
+    box.classList.add('done');
+    $$('button',box).forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    if(b.dataset.ok==='true'){qScore++}else b.classList.add('bad');
+    qDone++;$('#score').textContent=`Score: ${qScore} / ${QS.length}`+(qDone===QS.length?(qScore===QS.length?'  · perfect':'  · done'):'');
+  }));
+}
+$('#qReset').onclick=quiz;quiz();
+
+/* ===== Day 2 ===== */
+const fmt=v=>typeof v==='number'?(Number.isInteger(v)?String(v):String(+v.toFixed(4))):String(v);
+const N=(id,label,v)=>({id,label,type:'number',v});
+const S5=[1,2,3,4,5].map((n,i)=>N('s'+n,'Subject '+n,[78,85,69,91,74][i]));
+const A2={
+ me:{title:'Algorithm to describe Myself',inputs:[{id:'name',label:'Name',type:'text',v:'Ashish'},{id:'qual',label:'Qualification',type:'text',v:'BE (Comp)'}],steps:[
+  {t:'Start the Algorithm'},
+  {t:i=>`My name is ${i.name||'…'}.`,run:(m,i,o)=>{m.name=i.name;o.push(`My name is ${i.name}.`)}},
+  {t:i=>`I have completed ${i.qual||'…'}`,run:(m,i,o)=>{m.qualification=i.qual;o.push(`I have completed ${i.qual}`)}},
+  {l:'4',t:'... (add more facts about yourself here)'},
+  {l:'n',t:'End of Algorithm'}]},
+ add:{title:'Calculate addition of two numbers',inputs:[N('a','First number',12),N('b','Second number',30)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter two numbers',run:(m,i)=>{m.a=i.a;m.b=i.b}},
+  {t:'Calculate the sum of two numbers',run:m=>{m.sum=m.a+m.b}},
+  {t:'Display the sum as result',run:(m,i,o)=>{o.push('Sum = '+fmt(m.sum))}},
+  {t:'End of Algorithm'}]},
+ km:{title:'Convert Distance from Km into Meters',inputs:[N('km','Distance in km',2.5)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter the distance in kilometers',run:(m,i)=>{m.kilometers=i.km}},
+  {t:'Multiply kilometers by 1000 and store it in meters',run:m=>{m.meters=m.kilometers*1000}},
+  {t:'Display the distance in meters as output',run:(m,i,o)=>{o.push(fmt(m.meters)+' meters')}},
+  {t:'End of Algorithm'}]},
+ si:{title:'Calculate Simple Interest',formula:'si = P * N * R / 100',inputs:[N('P','Principal (P)',10000),N('R','Rate % (R)',8),N('N','Years (N)',3)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter the Principal amount, Rate of interest and No of Years',run:(m,i)=>{m.P=i.P;m.R=i.R;m.N=i.N}},
+  {t:'Multiply the Principal amount by Rate of interest and No of Years',run:m=>{m.product=m.P*m.R*m.N}},
+  {t:'Divide that multiplication by 100 & store as Simple Interest',run:m=>{m.si=m.product/100}},
+  {t:'Display the Simple Interest as result',run:(m,i,o)=>{o.push('Simple Interest = '+fmt(m.si))}},
+  {t:'End of Algorithm'}]},
+ pct:{title:'Calculate Total & Percentage',inputs:[...S5,N('outof','Out of marks',500)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter the marks of all subjects',run:(m,i)=>{[1,2,3,4,5].forEach(n=>m['s'+n]=i['s'+n]);m.outOf=i.outof}},
+  {t:'Calculate total by adding the marks of all subjects',run:m=>{m.total=m.s1+m.s2+m.s3+m.s4+m.s5}},
+  {t:'Calculate Percentage by dividing total by Out of marks',run:m=>{m.ratio=m.total/m.outOf}},
+  {t:'Multiply that division by 100 & store as Percentage',run:m=>{m.percentage=m.ratio*100}},
+  {t:'Display Total & Percentage as result',run:(m,i,o)=>{o.push('Total = '+fmt(m.total));o.push('Percentage = '+fmt(m.percentage)+'%')}},
+  {t:'End of Algorithm'}]},
+ pf:{title:'Display remark as Student is Pass or Fail',inputs:[N('pct','Percentage',62)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter the Percentage',run:(m,i)=>{m.percentage=i.pct}},
+  {t:'If Percentage is greater than or equal to 35, then go to step 4',run:m=>m.percentage>=35?3:4},
+  {t:'Display the remark as Pass and go to step 7',run:(m,i,o)=>{o.push('Pass');return 6}},
+  {t:'Else go to step 6',run:()=>5},
+  {t:'Display the remark as Fail',run:(m,i,o)=>{o.push('Fail')}},
+  {t:'End of Algorithm'}]},
+ fd:{title:'Display Eligibility for free delivery',inputs:[N('price','Price of the product',450)],steps:[
+  {t:'Start the Algorithm'},
+  {t:'Enter the Price of the Product',run:(m,i)=>{m.price=i.price}},
+  {t:'If the price is greater than or equal to 500, then go to step 4',run:m=>m.price>=500?3:4},
+  {t:'Display the "Free delivery" and go to step 7',run:(m,i,o)=>{o.push('Free delivery');return 6}},
+  {t:'Else go to step 6',run:()=>5},
+  {t:'Display "Paid delivery"',run:(m,i,o)=>{o.push('Paid delivery')}},
+  {t:'End of Algorithm'}]},
+ vt:{title:'Display Eligibility for Voting',inputs:[N('age','Age',18),{id:'rule',label:'Rule',type:'select',v:'gt',opts:[['gt','As in the notes: age > 18'],['ge','Age 18 or above']]}],steps:[
+  {t:'Start the Algorithm'},
+  {t:"Enter the person's age",run:(m,i)=>{m.age=i.age}},
+  {t:i=>`If age is ${i.rule==='ge'?'greater than or equal to':'greater than'} 18, then go to Step 4; else go to Step 5`,run:(m,i)=>(i.rule==='ge'?m.age>=18:m.age>18)?3:4},
+  {t:'Display "Eligible for Voting" and go to Step 6',run:(m,i,o)=>{o.push('Eligible for Voting');return 5}},
+  {t:'Display "Not Eligible for Voting"',run:(m,i,o)=>{o.push('Not Eligible for Voting')}},
+  {t:'End of Algorithm'}]}
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function inputHtml(k,x){
+  const id=`i-${k}-${x.id}`;
+  if(x.type==='select')return `<label>${x.label}<select id="${id}">${x.opts.map(o=>`<option value="${o[0]}"${o[0]===x.v?' selected':''}>${o[1]}</option>`).join('')}</select></label>`;
+  return `<label>${x.label}<input id="${id}" type="${x.type}"${x.type==='number'?' step="any"':''} value="${esc(x.v)}"${x.type==='number'?' style="width:104px"':''}></label>`;
+}
+function readIn(k){
+  const o={};let ok=true;
+  A2[k].inputs.forEach(x=>{const e=$(`#i-${k}-${x.id}`);if(x.type==='number'){const v=e.value.trim()===''?NaN:+e.value;if(!Number.isFinite(v))ok=false;o[x.id]=v}else o[x.id]=e.value.trim()});
+  return ok?o:null;
+}
+function drawSteps(k){
+  const a=A2[k],I={};
+  a.inputs.forEach(x=>{const e=$(`#i-${k}-${x.id}`);I[x.id]=e?e.value:x.v});
+  const ol=$(`#r-${k} .steps`);ol.textContent='';
+  a.steps.forEach((s,i)=>{
+    const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('strong');
+    b.textContent=`Step ${s.l||i+1}: `;sp.append(b,document.createTextNode(typeof s.t==='function'?s.t(I):s.t));li.append(sp);ol.append(li);
+  });
+}
+const running={};
+async function execAlg(k){
+  if(running[k])return;
+  const a=A2[k],box=$('#r-'+k),I=readIn(k),vars=$('[data-vars]',box),outEl=$('[data-out]',box);
+  if(!I){outEl.textContent='Enter a number in every box.';return}
+  running[k]=true;$('[data-run]',box).disabled=true;drawSteps(k);
+  const lis=$$('.steps li',box),m={},out=[],seen=new Set();let pc=0,guard=0;
+  vars.textContent='Stored: nothing yet';outEl.textContent='Output: –';
+  while(pc<a.steps.length&&guard++<40){
+    seen.add(pc);lis[pc].className='cur';
+    const r=a.steps[pc].run?a.steps[pc].run(m,I,out):undefined;
+    const ent=Object.entries(m).map(([n,v])=>`${n} = ${fmt(v)}`).join('   ');
+    vars.textContent='Stored: '+(ent||'nothing yet');
+    outEl.textContent='Output: '+(out.length?out.join('\n        '):'–');
+    await sleep(650);lis[pc].className='done';pc=r!=null?r:pc+1;
+  }
+  lis.forEach((l,i)=>{if(!seen.has(i))l.className='skip'});
+  running[k]=false;$('[data-run]',box).disabled=false;
+}
+function buildRunners(container,keys){
+  container.innerHTML=keys.map((k,i)=>{
+    const a=A2[k];
+    return `<div role="tabpanel" data-p="${k}" id="r-${k}"${i?' hidden':''}><h3 style="margin-top:0">${a.title}</h3>${a.formula?`<div class="fx">${a.formula}</div>`:''}<div class="row">${a.inputs.map(x=>inputHtml(k,x)).join('')}<button class="btn go" data-run type="button">Run</button></div><ol class="steps"></ol><div class="mem"><div data-vars>Stored: nothing yet</div><div data-out>Output: –</div></div></div>`;
+  }).join('');
+  keys.forEach(k=>{
+    drawSteps(k);
+    $('[data-run]',$('#r-'+k)).onclick=()=>execAlg(k);
+    $$('input,select',$('#r-'+k)).forEach(e=>e.addEventListener('input',()=>{if(!running[k])drawSteps(k)}));
+  });
+}
+buildRunners($('#seqPanels'),['me','add','km','si','pct']);tabs($('#seqLab'));
+buildRunners($('#decPanels'),['pf','fd','vt']);tabs($('#decLab'));
+
+/* practice */
+['n21','n22','n23'].forEach(id=>{const t=$('#'+id);t.value=store.get('p2-'+id,'');t.addEventListener('input',()=>store.set('p2-'+id,t.value))});
+$('#x1go').onclick=()=>{$('#x1o').textContent='Area = '+fmt(+$('#x1a').value*+$('#x1b').value)};
+$('#x2go').onclick=()=>{const n=+$('#x2a').value;$('#x2o').textContent=Number.isInteger(n)?(n%2===0?'Even':'Odd'):'Enter a whole number'};$('#x3go').onclick=()=>{$('#x3o').textContent=fmt(+$('#x3a').value*9/5+32)+' °F'};
+
+/* summary + quiz */
+const SUM2=['An algorithm opens with "Start the Algorithm" and closes with "End of Algorithm".','A sequential algorithm runs its steps one after the other: enter, calculate, display.','Distance in meters = distance in kilometers * 1000.','Simple interest: si = P * N * R / 100.','Percentage = total / out of marks * 100, where total is the sum of the marks of all subjects.','A decision step uses "If condition, then go to step X; else go to step Y", and a "go to" skips the steps of the other branch.','In the notes, a student passes at 35 percent or more, delivery is free from a price of 500, and the voting check is age greater than 18.'];
+$('#sumList2').innerHTML=SUM2.map((s,i)=>`<li style="--c:${['var(--in)','var(--pr)','var(--out)'][i%3]}">${s}</li>`).join('');
+function mkQuiz(box,scoreEl,resetBtn,QS){
+  let sc=0,dn=0;
+  const run=()=>{
+    sc=0;dn=0;scoreEl.textContent='Score: 0 / '+QS.length;
+    box.innerHTML=QS.map((q,i)=>{
+      const opts=[q[1],...q[2]].map((t,j)=>({t,ok:j===0})).sort((a,b)=>(a.t.length*7+i)%5-(b.t.length*7+i)%5);
+      return `<div class="q"><h4><span>Q${i+1}</span>${q[0]}</h4><div class="opts">${opts.map(o=>`<button type="button" data-ok="${o.ok}">${o.t}</button>`).join('')}</div><p class="why">${q[3]}</p></div>`;
+    }).join('');
+    $$('.q',box).forEach(q=>$$('button',q).forEach(b=>b.onclick=()=>{
+      if(q.classList.contains('done'))return;q.classList.add('done');
+      $$('button',q).forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+      if(b.dataset.ok==='true')sc++;else b.classList.add('bad');
+      dn++;scoreEl.textContent=`Score: ${sc} / ${QS.length}`+(dn===QS.length?(sc===QS.length?'  · perfect':'  · done'):'');
+    }));
+  };
+  resetBtn.onclick=run;run();
+}
+mkQuiz($('#quiz2'),$('#score2'),$('#qReset2'),[
+ ['Which step opens every algorithm in these notes?','Start the Algorithm',['Enter two numbers','Display the result','End of Algorithm'],'Each algorithm begins with Start the Algorithm and ends with End of Algorithm.'],
+ ['Which formula gives simple interest in the notes?','si = P * N * R / 100',['si = P + N + R / 100','si = P * N / R * 100','si = P * R / N'],'Principal times years times rate, divided by 100.'],
+ ['How is percentage calculated?','Divide total by out of marks, then multiply by 100',['Multiply total by out of marks','Add total and out of marks','Divide out of marks by total'],'The division is multiplied by 100 and stored as Percentage.'],
+ ['A product costs 499. What does the free delivery algorithm display?','Paid delivery',['Free delivery','Nothing','An error'],'499 is not greater than or equal to 500, so control goes to the Else branch.'],
+ ['In the pass or fail algorithm, why does "Display Pass" say "go to step 7"?','To skip the Fail branch',['To repeat the question','To restart the algorithm','To display Fail as well'],'Without the jump, the Fail step would run too.'],
+ ['What does the voting algorithm, as written in the notes, show for age 18?','Not Eligible for Voting',['Eligible for Voting','Nothing','An error'],'The condition is "greater than 18", so exactly 18 fails. The usual rule is 18 or above.'],
+ ['To convert 3 km to meters you','multiply by 1000',['divide by 1000','add 1000','multiply by 100'],'Distance in meters = distance in kilometers * 1000. So 3 km = 3000 m.'],
+ ['Why is the last step in "describe myself" written Step n?','More facts can be added, so the step number is not fixed',['It is a typing mistake','It repeats step 1','It is always step 10'],'The algorithm can continue with more steps about you before it ends.']
+]);
+
+/* ===== days, nav, scrollspy, progress ===== */
+const nav=$('#nav');
+let day=0,secs=[],seen=new Set(),spy=null,mark=null;
+function paintSeen(){
+  $$('#toc a').forEach(a=>a.classList.toggle('seen',seen.has(a.dataset.s)));
+  const n=secs.filter(s=>seen.has(s.id)).length;
+  $('#prog').innerHTML=`Read <b>${n}</b> / ${secs.length}`;
+}
+function bar(){const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}
+function setDay(d){
+  if(d===day)return;day=d;
+  $$('.dayview').forEach(v=>v.hidden=+v.dataset.day!==d);
+  $$('.day[data-day]').forEach(a=>{const on=+a.dataset.day===d;a.classList.toggle('cur',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  secs=$$('.dayview[data-day="'+d+'"] section[data-title]');
+  $('#toc').innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}" data-s="${s.id}"><span>${String(i).padStart(2,'0')}</span>${s.dataset.title}</a></li>`).join('');
+  seen=new Set(store.get('p'+d+'-seen',[]));
+  if(spy)spy.disconnect();if(mark)mark.disconnect();
+  spy=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    $$('#toc a').forEach(a=>{const on=a.dataset.s===e.target.id;a.classList.toggle('on',on);
+      if(on){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top+30||r.bottom>n.bottom-30)nav.scrollTop+=r.top-n.top-n.height/3}});
+  }),{rootMargin:'-25% 0px -65% 0px'});
+  mark=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);store.set('p'+day+'-seen',[...seen]);paintSeen()}
+  }),{rootMargin:'0px 0px -40% 0px'});
+  secs.forEach(s=>{spy.observe(s);mark.observe(s)});
+  paintSeen();bar();
+}
+function route(){
+  const h=location.hash.slice(1);let d=day||1,el=null;
+  if(h==='day-1'||h==='day-2')d=+h.slice(-1);
+  else if(h){el=document.getElementById(h);const v=el&&el.closest('.dayview');if(v)d=+v.dataset.day}
+  setDay(d);
+  if(el)el.scrollIntoView({behavior:'instant'});else if(h.startsWith('day-')||!h)window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',()=>{drawer(false);route()});
+addEventListener('scroll',bar,{passive:true});
+function drawer(o){nav.classList.toggle('open',o);$('#scrim').hidden=!o;$('#menuBtn').setAttribute('aria-expanded',o)}
+$('#menuBtn').onclick=()=>drawer(!nav.classList.contains('open'));
+$('#scrim').onclick=()=>drawer(false);
+$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))drawer(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+route();
+})();
+</script>
+</body></html>
