@@ -251,6 +251,23 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
 .fx{display:inline-block;font:500 13px var(--mono);border:1px solid var(--line2);border-radius:8px;padding:2px 10px;color:var(--fg);margin:0 0 14px}
 .day[data-day]{cursor:pointer}
 .day[data-day]:hover:not(.cur){color:var(--fg);border-color:var(--line2)}
+.fcw{display:grid;grid-template-columns:minmax(0,var(--fw,380px)) minmax(0,1fr);gap:24px;align-items:start}
+.fcsvg{overflow-x:auto;min-width:0}
+.fcsvg svg{display:block;width:100%;height:auto}
+.fcside{display:grid;gap:12px;min-width:0}
+.fe.on{stroke:var(--accent);stroke-width:2.6}
+.fn.vis .sh2{stroke-width:2.4}
+.dry table{font:400 13px var(--mono)}
+.dry th,.dry td{padding:6px 12px;white-space:nowrap}
+.dry tr.cur td{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--fg)}
+.dryin input{width:84px}
+.symg{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+.symg button{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;line-height:1.35;color:var(--soft);cursor:pointer;text-align:center;transition:border-color .2s,background .2s}
+.symg button:hover{border-color:var(--c)}
+.symg button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));color:var(--fg)}
+.symg svg{width:84px;height:44px;fill:none;stroke:var(--c);stroke-width:1.6}
+@media (max-width:860px){.fcw{grid-template-columns:minmax(0,1fr)}}
+.days{gap:6px;flex-wrap:nowrap}.days .day{flex:1;text-align:center;padding:5px 0}
 </style></head><body>
 
 <div id="top" class="gutter">
@@ -525,7 +542,7 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
       <h3>Check yourself</h3>
       <div id="quiz"></div>
       <div class="score"><span id="score">Score: 0 / 10</span><button class="btn" id="qReset">Retry quiz</button></div>
-      <div class="foot"><span>Day 1 · Chapter 1</span><span>Day 2 · Writing algorithms.</span></div>
+      <div class="foot"><span>Day 1 · Chapter 1</span><span>Day 2 notes can be added when you share them.</span></div>
     </section>
   </div>
   <div class="dayview" data-day="2" id="d2" hidden>
@@ -632,174 +649,180 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
       <h3>Check yourself</h3>
       <div id="quiz2"></div>
       <div class="score"><span id="score2">Score: 0 / 8</span><button class="btn" id="qReset2">Retry quiz</button></div>
-      <div class="foot"><span>Day 2 · Algorithm</span><span>Day 3 · Flowcharts and conditional execution.</span></div>
+      <div class="foot"><span>Day 2 · Algorithm</span><span>Next: Day 3 · Flowcharts</span></div>
     </section>
   </div>
-
   <div class="dayview" data-day="3" id="d3" hidden>
     <section class="hero" id="d3-intro" data-title="Overview">
-      <div class="eb">DAY 3 · CHAPTER 2 · PART 1</div>
-      <h1>Representing Logic with <strong>Flowcharts</strong></h1>
-      <p class="lead">Before writing a program, we derive a procedure to solve the problem. A flowchart presents that solution graphically, using standard symbols connected by arrows. This chapter explores flowchart symbols, drawing rules and decision-based logic.</p>
+      <div class="eb">DAY 3 · CHAPTER 2 · FLOWCHARTS</div>
+      <h1>Drawing <strong>Flowcharts</strong></h1>
+      <p class="lead">Before writing a program, you first work out a procedure to solve the problem. An algorithm, a flowchart and pseudocode are the tools for that. A flowchart shows the logic as a picture, so developers can see the solution and explain it to the rest of the team. Every flowchart in these notes can be run with your own inputs.</p>
       <ul class="obj">
-        <li><a href="#d3-purpose" style="--c:var(--in)"><small>PART 1</small><span>Why flowcharts are used</span></a></li>
-        <li><a href="#d3-symbols" style="--c:var(--pr)"><small>PART 2</small><span>Symbols and drawing rules</span></a></li>
-        <li><a href="#d3-decisions" style="--c:var(--out)"><small>PART 3</small><span>Conditional flowcharts</span></a></li>
+        <li><a href="#d3-symbols" style="--c:var(--in)"><small>PART 1</small><span>The symbols and a first sequential flowchart</span></a></li>
+        <li><a href="#d3-rules" style="--c:var(--pr)"><small>PART 2</small><span>The ANSI rules for drawing</span></a></li>
+        <li><a href="#d3-decision" style="--c:var(--accent)"><small>PART 3</small><span>Decisions: even or odd, largest of three, grades</span></a></li>
+        <li><a href="#d3-practice" style="--c:var(--out)"><small>PART 4</small><span>Chapter exercises 1 to 5</span></a></li>
       </ul>
     </section>
-    <section class="sec" id="d3-purpose" data-title="Purpose of flowcharts">
+
+    <section class="sec" id="d3-why" data-title="Why flowcharts">
       <div class="sh"><span class="eb">01</span><h2>Problem Solving Using Flowcharts</h2></div>
-      <p>Flowcharts represent programming logic in graphical form. They show a process step by step, make its working easier to understand and help evaluate whether the logic is correct.</p>
+      <p>A flowchart represents programming logic in graphical form. It shows the logic as a step-by-step process, which makes it easier to understand how a process works. It also helps you check that the steps of a process are correct.</p>
       <div class="cols">
-        <div class="card" style="--c:var(--in)"><h4>Visual explanation</h4><p>Symbols show the activities and arrows show the order in which those activities happen.</p></div>
-        <div class="card" style="--c:var(--pr)"><h4>Logic checking</h4><p>A flowchart helps developers examine the sequence and correctness of the solution before coding.</p></div>
-        <div class="card" style="--c:var(--out)"><h4>Team communication</h4><p>A graphical solution makes it easier to present the logic to other team members.</p></div>
+        <div class="card" style="--c:var(--in)"><h4>Visualize</h4><p>See the whole solution to a problem at a glance.</p></div>
+        <div class="card" style="--c:var(--pr)"><h4>Present</h4><p>Show the logic to other team members.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>Evaluate</h4><p>Check that the logic of each step is correct.</p></div>
       </div>
-      <h3>Example: withdrawing money from an ATM</h3>
-      <p>The chapter's ATM example (PDF page 3) follows a sequence: start, go to an ATM, insert or swipe the card, choose a language, enter the PIN, choose the account, select cash withdrawal, enter the amount, collect cash and statement, collect the card, and stop.</p>
+      <p>A flowchart is made from a set of <strong>symbols</strong>, and <strong>arrows</strong> connecting the symbols show the flow of the process. Each symbol stands for one activity needed to solve the problem.</p>
+    </section>
+
+    <section class="sec" id="d3-symbols" data-title="Symbols and sequence">
+      <div class="sh"><span class="eb">02</span><h2>The Flowchart Symbols</h2></div>
+      <p>Select a symbol to see the activity it represents.</p>
       <div class="lab">
-        <span class="tag">Flow of the ATM example</span>
-        <ol class="steps">
-          <li><span><strong>Start</strong> — begin the flowchart.</span><span class="t ctl">Start</span></li>
-          <li><span>Go to an ATM and insert or swipe the ATM card.</span><span class="t pr">Process</span></li>
-          <li><span>Choose language, enter PIN and select the account.</span><span class="t in">Input</span></li>
-          <li><span>Select cash withdrawal and enter the amount.</span><span class="t in">Input</span></li>
-          <li><span>Collect the cash and statement from the ATM.</span><span class="t out">Output</span></li>
-          <li><span>Collect the ATM card and stop.</span><span class="t ctl">End</span></li>
-        </ol>
+        <span class="tag">Interactive · the ten symbols of Chapter 2</span>
+        <div class="symg" id="symG"></div>
+        <div class="info" id="symInfo" style="margin-top:14px;min-height:0">Select a symbol.</div>
+      </div>
+      <div class="cols">
+        <div class="card" style="--c:var(--accent)"><h4>One in, one out</h4><p>Every activity except the decision and the flow lines has exactly one inflow and one outflow.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>The decision is different</h4><p>It has one inflow and two outflows. Each outflow is followed depending on whether the condition in the box is true or false.</p></div>
+      </div>
+      <div class="note"><b>A change from Day 1.</b> On Day 1 the output step was drawn as a parallelogram. In this chapter an output is drawn with its own display shape, and the parallelogram is kept for input.</div>
+
+      <h3>Sequential flowcharts</h3>
+      <p>In a sequential flowchart every step runs once, from the first symbol to the last. Choose a flowchart, press the button and watch the current symbol light up.</p>
+      <div class="lab" id="seqLab3">
+        <span class="tag">Interactive · run a flowchart</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="atm">ATM withdrawal</button>
+          <button role="tab" aria-selected="false" data-t="inc">Add 1 to a number</button>
+        </div>
+        <div id="seqPanels3"></div>
       </div>
     </section>
-    <section class="sec" id="d3-symbols" data-title="Symbols and rules">
-      <div class="sh"><span class="eb">02</span><h2>Flowchart Symbols</h2></div>
-      <p>A flowchart is created using a set of symbols. Arrows connect the symbols and indicate the sequence of activities. The table below follows the symbol/activity names in the chapter (PDF page 2).</p>
-      <div class="tw"><table><thead><tr><th>Symbol</th><th>Activity represented</th><th>How to read it</th></tr></thead><tbody>
-        <tr><td class="m">Parallelogram</td><td>Input</td><td>Accept data or values.</td></tr>
-        <tr><td class="m">Rectangle</td><td>Processing</td><td>Perform a calculation or action.</td></tr>
-        <tr><td class="m">Display shape</td><td>Output</td><td>Show a result or message.</td></tr>
-        <tr><td class="m">Diamond</td><td>Decision — contains a condition</td><td>Choose a path based on True/False.</td></tr>
-        <tr><td class="m">Double-sided rectangle</td><td>Procedure / Subroutine</td><td>Call a named procedure.</td></tr>
-        <tr><td class="m">Arrow / line</td><td>Flow lines</td><td>Connect steps and show their order.</td></tr>
-        <tr><td class="m">Rounded rectangle / oval</td><td>Initiator / Terminator</td><td>Indicate the beginning or end.</td></tr>
-        <tr><td class="m">Circle</td><td>On-page connector</td><td>Connect steps on the same page.</td></tr>
-        <tr><td class="m">Pentagon connector</td><td>Off-page connector</td><td>Connect steps on different pages.</td></tr>
-        <tr><td class="m">Annotation bracket</td><td>Annotation</td><td>Insert comments to explain steps.</td></tr>
-      </tbody></table></div>
-      <p class="note"><b>Flow lines:</b> The chapter notes that ordinary activities have one inflow and one outflow. A decision has one inflow and two outflows, one for each possible result of its condition.</p>
-      <h3>Rules for drawing a flowchart</h3>
-      <p>ANSI recommends the following rules, listed in the chapter (PDF page 4):</p>
-      <ol class="steps">
-        <li>Represent the entire logic using standard symbols.</li>
-        <li>Keep the flowchart clear, precise and easy to follow.</li>
-        <li>Use only one start point and one end point.</li>
-        <li>Arrange steps top-to-bottom or left-to-right.</li>
-        <li>List all necessary inputs in logical order.</li>
-        <li>Start and stop symbols should each have a single flow line.</li>
-        <li>Input, process, output and display symbols should connect to the previous and next symbols.</li>
-        <li>A decision has one incoming line and two outgoing lines for the possible decisions.</li>
-        <li>Use page connectors when a flowchart extends over multiple pages.</li>
-        <li>Test the logic with sample values.</li>
-      </ol>
+
+    <section class="sec" id="d3-rules" data-title="Rules of drawing">
+      <div class="sh"><span class="eb">03</span><h2>Rules of Drawing a Flowchart</h2></div>
+      <p>The American National Standards Institute (ANSI) recommends these rules for drawing a flowchart.</p>
+      <ul class="sum" id="rules3"></ul>
     </section>
-    <section class="sec" id="d3-decisions" data-title="Conditional execution">
-      <div class="sh"><span class="eb">03</span><h2>Representing Decisions</h2></div>
-      <p>A step-by-step solution is not always sequential. Conditional execution performs an action based on a condition. In a flowchart, the diamond-shaped decision symbol has two outgoing paths.</p>
-      <div class="lab" id="evenLab">
-        <span class="tag">Interactive · even or odd</span>
-        <p>Enter a whole number. The flow checks whether the remainder after division by 2 is zero.</p>
-        <div class="row"><label>Number<input type="number" id="d3-even" value="14" step="1"></label><button class="btn go" id="d3-even-run">Trace flow</button></div>
-        <ol class="steps" id="d3-even-steps">
-          <li>Start</li><li>Accept a number</li><li>Divide the number by 2</li><li>Check whether the remainder is zero</li><li>Display the result</li><li>Stop</li>
-        </ol>
-        <div class="out" id="d3-even-out">Result: —</div>
+
+    <section class="sec" id="d3-decision" data-title="Decisions">
+      <div class="sh"><span class="eb">04</span><h2>Conditional Execution</h2></div>
+      <p>Solving a problem is not always sequential. Sometimes an action depends on a condition, which is called <strong>conditional execution</strong>. In a flowchart, a decision symbol holds the condition and the flow splits into a <strong>Yes</strong> path and a <strong>No</strong> path. Run each flowchart with values on both sides of the condition and watch which path is taken.</p>
+      <div class="lab" id="decLab3">
+        <span class="tag">Interactive · try different inputs</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="eo">Even or odd</button>
+          <button role="tab" aria-selected="false" data-t="big">Largest of three</button>
+          <button role="tab" aria-selected="false" data-t="grade">Grade remarks</button>
+        </div>
+        <div id="decPanels3"></div>
       </div>
-      <h3>Finding the largest of three numbers</h3>
-      <p>The chapter's flowchart accepts A, B and C. It first checks whether A is greater than B. If yes, it compares A with C; otherwise, it compares B with C. The larger value is displayed.</p>
-      <div class="lab">
-        <span class="tag">Interactive · compare three numbers</span>
-        <div class="row"><label>A<input type="number" id="d3-a" value="18"></label><label>B<input type="number" id="d3-b" value="25"></label><label>C<input type="number" id="d3-c" value="11"></label><button class="btn go" id="d3-max-run">Find largest</button></div>
-        <div class="out" id="d3-max-out">Largest: —</div>
-      </div>
-      <h3>Grades and remarks</h3>
-      <p>Another example in the chapter maps Grade A to “Excellent”, Grade B to “Very Good” and Grade C to “Good”. The flowchart checks the grade and displays its corresponding remark.</p>
     </section>
-    <section class="sec" id="d3-summary" data-title="Summary">
-      <div class="sh"><span class="eb">04</span><h2>Day 3 Summary</h2></div>
-      <ul class="sum">
-        <li>Flowcharts represent programming logic graphically, step by step.</li>
-        <li>Symbols represent activities; arrows indicate the order of execution.</li>
-        <li>A decision symbol contains a condition and has two outgoing paths.</li>
-        <li>Use standard symbols, clear direction, one start and one end, and connectors when needed.</li>
-        <li>Test a flowchart using sample values to check its logic.</li>
-      </ul>
-      <div class="foot"><span>Day 3 · Chapter 2</span><span>Next: repetitive processes and dry runs.</span></div>
+
+    <section class="sec" id="d3-practice" data-title="Exercises">
+      <div class="sh"><span class="eb">05</span><h2>Exercises</h2></div>
+      <p>These five exercises are from the chapter. Sketch your flowchart on paper, describe it in the box (it is saved in this browser), then use the tester to check what your flowchart should output. The chapter gives no answers, so the sample answers are mine.</p>
+      <div id="exs3"></div>
+    </section>
+
+    <section class="sec" id="d3-summary" data-title="Summary and quiz">
+      <div class="sh"><span class="eb">06</span><h2>Summary and Quiz</h2></div>
+      <ul class="sum" id="sumList3"></ul>
+      <h3>Check yourself</h3>
+      <div id="quiz3"></div>
+      <div class="score"><span id="score3">Score: 0 / 8</span><button class="btn" id="qReset3">Retry quiz</button></div>
+      <div class="foot"><span>Day 3 · Flowcharts</span><span>Next: Day 4 · Loops and the dry run</span></div>
     </section>
   </div>
-
 
   <div class="dayview" data-day="4" id="d4" hidden>
     <section class="hero" id="d4-intro" data-title="Overview">
-      <div class="eb">DAY 4 · CHAPTER 2 · PART 2</div>
-      <h1>Loops and <strong>Dry Runs</strong></h1>
-      <p class="lead">Some program steps repeat. A loop continues until its stopping condition is met. A dry run traces those steps with sample values and records how variables change in each iteration.</p>
+      <div class="eb">DAY 4 · CHAPTER 2 · FLOWCHARTS</div>
+      <h1>Loops and the <strong>Dry Run</strong></h1>
+      <p class="lead">Some processes repeat a set of steps, either a definite or an indefinite number of times. In a flowchart a repetition is a loop: a decision that sends the flow back to an earlier step. To check that such a flowchart is correct, you dry run it with sample values and write down every change in a table.</p>
       <ul class="obj">
-        <li><a href="#d4-loops" style="--c:var(--in)"><small>PART 1</small><span>Repetitive processes and loops</span></a></li>
-        <li><a href="#d4-dryrun" style="--c:var(--pr)"><small>PART 2</small><span>Dry-run tables</span></a></li>
-        <li><a href="#d4-practice" style="--c:var(--out)"><small>PART 3</small><span>Examples and exercises</span></a></li>
+        <li><a href="#d4-loop" style="--c:var(--in)"><small>PART 1</small><span>Repetitive processes: sum and the table of 12</span></a></li>
+        <li><a href="#d4-dry" style="--c:var(--pr)"><small>PART 2</small><span>The dry run: factorial and power</span></a></li>
+        <li><a href="#d4-practice" style="--c:var(--out)"><small>PART 3</small><span>Predict a dry run yourself</span></a></li>
       </ul>
     </section>
-    <section class="sec" id="d4-loops" data-title="Repetitive processes">
+
+    <section class="sec" id="d4-loop" data-title="Repetitive processes">
       <div class="sh"><span class="eb">01</span><h2>Repetitive Processes</h2></div>
-      <p>Programs may repeat a set of steps a definite or indefinite number of times. In the chapter's example, the program starts with <code>Sum = 0</code> and <code>N = 0</code>, increments N, adds N to Sum, and checks whether N has reached 10. If not, it repeats the loop; when N becomes 10, it displays the sum and stops.</p>
-      <div class="lab">
-        <span class="tag">Interactive · sum of first 10 natural numbers</span>
-        <div class="row"><button class="btn go" id="d4-sum-run">Run all iterations</button><button class="btn" id="d4-sum-step">Next iteration</button><button class="btn" id="d4-sum-reset">Reset</button></div>
-        <div class="tw"><table><thead><tr><th>Iteration</th><th>N</th><th>Sum</th></tr></thead><tbody id="d4-sum-body"><tr><td>Initial</td><td class="m">0</td><td class="m">0</td></tr></tbody></table></div>
-        <div class="out" id="d4-sum-out">N = 0 · Sum = 0</div>
+      <p>Programs contain processes that must be repeated, either for a definite or an indefinite number of times. To add up the first 10 natural numbers, start with N = 0 and Sum = 0, then increase N by 1 and add it to Sum, again and again.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--in)"><h4>1 · Set up</h4><p>Give the variables their starting values, such as Let N = 0 and Let Sum = 0.</p></div>
+        <div class="card" style="--c:var(--pr)"><h4>2 · Repeat the steps</h4><p>Increase N and add it to Sum. These are the steps in the loop.</p></div>
+        <div class="card" style="--c:var(--accent)"><h4>3 · Test</h4><p>A decision such as "Is N = 10 ?" checks whether to stop.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>4 · Go back or leave</h4><p>No: a flow line returns to the loop. Yes: the loop breaks and the result is displayed.</p></div>
       </div>
-      <h3>Printing the first ten multiples of 12</h3>
-      <p>The chapter initializes Number and Result to 0, increments Number, calculates <code>Result = 12 × Number</code>, displays the multiple, and repeats until Number becomes 10. The final displayed multiple is 120.</p>
-      <div class="tw"><table><thead><tr><th>Iteration</th><th>Number</th><th>Result</th></tr></thead><tbody>
-        <tr><td>Initial</td><td class="m">0</td><td class="m">0</td></tr><tr><td>1</td><td class="m">1</td><td class="m">12</td></tr><tr><td>2</td><td class="m">2</td><td class="m">24</td></tr><tr><td>3</td><td class="m">3</td><td class="m">36</td></tr><tr><td>4</td><td class="m">4</td><td class="m">48</td></tr><tr><td>5</td><td class="m">5</td><td class="m">60</td></tr><tr><td>6</td><td class="m">6</td><td class="m">72</td></tr><tr><td>7</td><td class="m">7</td><td class="m">84</td></tr><tr><td>8</td><td class="m">8</td><td class="m">96</td></tr><tr><td>9</td><td class="m">9</td><td class="m">108</td></tr><tr><td>10</td><td class="m">10</td><td class="m">120</td></tr>
-      </tbody></table></div>
+      <p>Run both flowcharts below. The dry run table on the right fills in one row per iteration, exactly like the tables in the chapter. Use <strong>Instant</strong> to skip the animation.</p>
+      <div class="lab" id="loopLab">
+        <span class="tag">Interactive · flowchart and dry run table</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="sum">Sum of first 10</button>
+          <button role="tab" aria-selected="false" data-t="tbl">Table of 12</button>
+        </div>
+        <div id="loopPanels"></div>
+      </div>
     </section>
-    <section class="sec" id="d4-dryrun" data-title="Dry run">
+
+    <section class="sec" id="d4-dry" data-title="The dry run">
       <div class="sh"><span class="eb">02</span><h2>Dry Run</h2></div>
-      <p>A dry run is a step-by-step evaluation of a program using sample values. It helps check logic, understand the flow of control and evaluate the output. A dry-run table records the values of variables at each iteration.</p>
-      <h3>Dry run: sum of the first 10 natural numbers</h3>
-      <div class="tw"><table><thead><tr><th>Iteration</th><th>N</th><th>Sum</th></tr></thead><tbody>
-        <tr><td>Initial</td><td class="m">0</td><td class="m">0</td></tr><tr><td>1</td><td class="m">1</td><td class="m">1</td></tr><tr><td>2</td><td class="m">2</td><td class="m">3</td></tr><tr><td>3</td><td class="m">3</td><td class="m">6</td></tr><tr><td>4</td><td class="m">4</td><td class="m">10</td></tr><tr><td>5</td><td class="m">5</td><td class="m">15</td></tr><tr><td>6</td><td class="m">6</td><td class="m">21</td></tr><tr><td>7</td><td class="m">7</td><td class="m">28</td></tr><tr><td>8</td><td class="m">8</td><td class="m">36</td></tr><tr><td>9</td><td class="m">9</td><td class="m">45</td></tr><tr><td>10</td><td class="m">10</td><td class="m">55</td></tr>
+      <p>A programming language lets you write programs that evaluate complex conditions, and showing those conditions in a flowchart can make the flowchart complex too. A <strong>dry run</strong> is a logic check on such a flowchart. You walk through it with sample values to understand the flow of control and to evaluate the output, one step at a time. The record of each step is the <strong>dry run table</strong>.</p>
+      <div class="cols">
+        <div class="card" style="--c:var(--pr)"><h4>Factorial</h4><p>The factorial of N is the product of all numbers from 1 to N. M is a counter that goes from 1 up to N, and each pass multiplies factorial by M and then increments M.</p></div>
+        <div class="card" style="--c:var(--out)"><h4>Base to the power of Exponent</h4><p>Start with Result = 1. While Exponent is greater than 0, multiply Result by Base and reduce Exponent by 1.</p></div>
+      </div>
+      <div class="lab" id="dryLab">
+        <span class="tag">Interactive · change the inputs and dry run</span>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="fact">Factorial</button>
+          <button role="tab" aria-selected="false" data-t="pow">Power</button>
+        </div>
+        <div id="dryPanels"></div>
+      </div>
+      <div class="note"><b>My note.</b> The factorial flowchart stops when M = N, so it needs N to be 1 or more. Try N = 0 and the test M = N can never become true, so the loop never ends. The power flowchart tests before the loop body, so with Exponent = 0 the body is skipped and Result stays 1.</div>
+    </section>
+
+    <section class="sec" id="d4-compare" data-title="Four loops compared">
+      <div class="sh"><span class="eb">03</span><h2>Four Loops Compared</h2></div>
+      <div class="tw"><table><thead><tr><th>Flowchart</th><th>Set up</th><th>Repeated steps</th><th>Loop test</th><th>Final result</th></tr></thead><tbody>
+        <tr><td>Sum of first 10</td><td class="m">N = 0, Sum = 0</td><td class="m">N = N + 1; Sum = Sum + N</td><td class="m">Is N = 10 ?</td><td>55</td></tr>
+        <tr><td>Table of 12</td><td class="m">Number = 0, Result = 0</td><td class="m">Number = Number + 1; Result = 12 * Number; display the line</td><td class="m">Is Number = 10 ?</td><td>12 * 10 = 120</td></tr>
+        <tr><td>Factorial</td><td class="m">M = 1, factorial = 1</td><td class="m">factorial = factorial * M; M = M + 1</td><td class="m">Is M = N ?</td><td>120 for N = 5</td></tr>
+        <tr><td>Power</td><td class="m">Result = 1</td><td class="m">Result = Result * Base; Exponent = Exponent - 1</td><td class="m">Is Exponent &gt; 0 ?</td><td>25 for Base 5, Exponent 2</td></tr>
       </tbody></table></div>
-      <h3>Dry run: factorial of 5</h3>
-      <p>The chapter defines factorial as the product of all numbers from 1 to N. It starts with <code>factorial = 1</code> and <code>M = 1</code>, multiplies factorial by M, and increments M until the flowchart reaches N.</p>
-      <div class="tw"><table><thead><tr><th>Iteration</th><th>N</th><th>Factorial</th><th>M</th></tr></thead><tbody>
-        <tr><td>Initial</td><td class="m">5</td><td class="m">1</td><td class="m">1</td></tr><tr><td>1</td><td class="m">5</td><td class="m">1</td><td class="m">2</td></tr><tr><td>2</td><td class="m">5</td><td class="m">2</td><td class="m">3</td></tr><tr><td>3</td><td class="m">5</td><td class="m">6</td><td class="m">4</td></tr><tr><td>4</td><td class="m">5</td><td class="m">24</td><td class="m">5</td></tr><tr><td>5</td><td class="m">5</td><td class="m">120</td><td class="m">5</td></tr>
-      </tbody></table></div>
-      <h3>Dry run: 5 raised to exponent 2</h3>
-      <p>The chapter's power example starts with Result = 1. While Exponent is greater than 0, it multiplies Result by Base and decreases Exponent by 1.</p>
-      <div class="tw"><table><thead><tr><th>Iteration</th><th>Base</th><th>Result</th><th>Exponent</th></tr></thead><tbody>
-        <tr><td>Initial</td><td class="m">5</td><td class="m">1</td><td class="m">2</td></tr><tr><td>1</td><td class="m">5</td><td class="m">5</td><td class="m">1</td></tr><tr><td>2</td><td class="m">5</td><td class="m">25</td><td class="m">0</td></tr>
-      </tbody></table></div>
-      <div class="lab">
-        <span class="tag">Interactive · calculate a power using repeated multiplication</span>
-        <div class="row"><label>Base<input type="number" id="d4-base" value="5"></label><label>Exponent<input type="number" id="d4-exp" value="2" min="0" step="1"></label><button class="btn go" id="d4-power-run">Run</button></div>
-        <div class="out" id="d4-power-out">Result: —</div>
+    </section>
+
+    <section class="sec" id="d4-practice" data-title="Predict a dry run">
+      <div class="sh"><span class="eb">04</span><h2>Predict a Dry Run</h2></div>
+      <p>This challenge is my own addition. Dry run the power flowchart with <strong>Base = 3</strong> and <strong>Exponent = 3</strong>. Fill in Result and Exponent after each iteration, then check. You can confirm your answer by running the flowchart above with the same inputs.</p>
+      <div class="ex">
+        <h3><span>Challenge</span></h3>
+        <div class="tw" style="margin:0 0 12px"><table class="dryin"><thead><tr><th>Iteration</th><th>Result</th><th>Exponent</th></tr></thead><tbody>
+          <tr><td>Initial</td><td>1</td><td>3</td></tr>
+          <tr><td>Iteration 1</td><td><input type="number" id="pr1" aria-label="Result after iteration 1"></td><td><input type="number" id="pe1" aria-label="Exponent after iteration 1"></td></tr>
+          <tr><td>Iteration 2</td><td><input type="number" id="pr2" aria-label="Result after iteration 2"></td><td><input type="number" id="pe2" aria-label="Exponent after iteration 2"></td></tr>
+          <tr><td>Iteration 3</td><td><input type="number" id="pr3" aria-label="Result after iteration 3"></td><td><input type="number" id="pe3" aria-label="Exponent after iteration 3"></td></tr>
+        </tbody></table></div>
+        <div class="try"><button class="btn go" id="prGo" type="button">Check my table</button><span class="out" id="prOut"></span></div>
+        <details class="sol"><summary>Show the answer</summary><div><p>Iteration 1: Result = 3, Exponent = 2. Iteration 2: Result = 9, Exponent = 1. Iteration 3: Result = 27, Exponent = 0. Now Exponent &gt; 0 is No, so the flowchart displays "The Result is 27".</p></div></details>
       </div>
     </section>
-    <section class="sec" id="d4-practice" data-title="Exercises and quiz">
-      <div class="sh"><span class="eb">03</span><h2>Exercises</h2></div>
-      <p>These are the exercises listed at the end of Chapter 2 (PDF pages 11–12). Try drawing the flowchart before opening the hint.</p>
-      <details><summary>Exercise 1 · Divisibility</summary><div><p>Draw a flowchart that accepts two numbers and checks if the first is divisible by the second.</p><p class="k">Hint: check the remainder after dividing the first number by the second.</p></div></details>
-      <details><summary>Exercise 2 · Day of the week</summary><div><p>Draw a flowchart to enter a number from 1 to 7 and display the corresponding day of the week. Hint from the notes: 1 = Sunday.</p></div></details>
-      <details><summary>Exercise 3 · Least of three numbers</summary><div><p>Draw a flowchart that accepts three numbers and displays the least of these numbers.</p></div></details>
-      <details><summary>Exercise 4 · Simple calculator</summary><div><p>Draw a flowchart to accept two numbers and one character (+, -, * or /). Perform the selected operation and display the result.</p></div></details>
-      <details><summary>Exercise 5 · Area of a circle</summary><div><p>Draw a flowchart to accept the radius and calculate the area using <code>Area = Pi × r²</code>, where <code>Pi = 22 / 7</code>.</p></div></details>
-      <h3>Check your understanding</h3>
-      <div id="d4-quiz"></div>
-      <div class="score"><span id="d4-score">Score: 0 / 6</span><button class="btn" id="d4-retry">Retry quiz</button></div>
-      <div class="foot"><span>Day 4 · Chapter 2</span><span>Chapter 2 complete.</span></div>
+
+    <section class="sec" id="d4-summary" data-title="Summary and quiz">
+      <div class="sh"><span class="eb">05</span><h2>Summary and Quiz</h2></div>
+      <ul class="sum" id="sumList4"></ul>
+      <h3>Check yourself</h3>
+      <div id="quiz4"></div>
+      <div class="score"><span id="score4">Score: 0 / 8</span><button class="btn" id="qReset4">Retry quiz</button></div>
+      <div class="foot"><span>Day 4 · Loops and the dry run</span><span>Chapter 2 is complete. Share the next chapter for Day 5.</span></div>
     </section>
   </div>
-
   </main>
 </div>
 
@@ -1162,7 +1185,8 @@ buildRunners($('#decPanels'),['pf','fd','vt']);tabs($('#decLab'));
 /* practice */
 ['n21','n22','n23'].forEach(id=>{const t=$('#'+id);t.value=store.get('p2-'+id,'');t.addEventListener('input',()=>store.set('p2-'+id,t.value))});
 $('#x1go').onclick=()=>{$('#x1o').textContent='Area = '+fmt(+$('#x1a').value*+$('#x1b').value)};
-$('#x2go').onclick=()=>{const n=+$('#x2a').value;$('#x2o').textContent=Number.isInteger(n)?(n%2===0?'Even':'Odd'):'Enter a whole number'};$('#x3go').onclick=()=>{$('#x3o').textContent=fmt(+$('#x3a').value*9/5+32)+' °F'};
+$('#x2go').onclick=()=>{const n=+$('#x2a').value;$('#x2o').textContent=Number.isInteger(n)?(n%2===0?'Even':'Odd'):'Enter a whole number'};
+$('#x3go').onclick=()=>{$('#x3o').textContent=fmt(+$('#x3a').value*9/5+32)+' °F'};
 
 /* summary + quiz */
 const SUM2=['An algorithm opens with "Start the Algorithm" and closes with "End of Algorithm".','A sequential algorithm runs its steps one after the other: enter, calculate, display.','Distance in meters = distance in kilometers * 1000.','Simple interest: si = P * N * R / 100.','Percentage = total / out of marks * 100, where total is the sum of the marks of all subjects.','A decision step uses "If condition, then go to step X; else go to step Y", and a "go to" skips the steps of the other branch.','In the notes, a student passes at 35 percent or more, delivery is free from a price of 500, and the voting check is age greater than 18.'];
@@ -1195,64 +1219,223 @@ mkQuiz($('#quiz2'),$('#score2'),$('#qReset2'),[
  ['Why is the last step in "describe myself" written Step n?','More facts can be added, so the step number is not fixed',['It is a typing mistake','It repeats step 1','It is always step 10'],'The algorithm can continue with more steps about you before it ends.']
 ]);
 
+/* ===== Days 3 and 4: flowchart engine ===== */
+const KC={t:'var(--muted)',io:'var(--in)',p:'var(--pr)',d:'var(--accent)',dsp:'var(--out)'};
+const KN={t:'Start / Stop',io:'Input',p:'Processing',dsp:'Output',d:'Decision'};
+const wrap=(t,n)=>{const L=[];let c='';t.split(' ').forEach(x=>{if(c&&(c+' '+x).length>n){L.push(c);c=x}else c=c?c+' '+x:x});L.push(c);return L};
+function geom(n){
+  const W={t:120,p:210,io:220,dsp:220,d:190}[n.k];n.w=n.w||W;
+  const ch=n.k==='d'?Math.floor(n.w/12):n.k==='p'?Math.floor((n.w-20)/7.2):Math.floor((n.w-40)/7.2);
+  n.L=n.k==='t'?[n.t]:wrap(n.t,ch);
+  n.h=n.k==='t'?40:n.k==='d'?Math.max(72,n.L.length*17+40):Math.max(40,n.L.length*17+22);
+}
+const T=(id,t,o)=>({id,k:'t',t,...o}),IO=(id,t,run,o)=>({id,k:'io',t,run,...o}),P=(id,t,run,o)=>({id,k:'p',t,run,...o}),DS=(id,t,run,o)=>({id,k:'dsp',t,run,...o}),D=(id,t,run,o)=>({id,k:'d',t,run,...o});
+const E=(a,as,b,bs,l,via)=>({a,as,b,bs,l,via}),chn=(...ids)=>ids.slice(1).map((b,i)=>E(ids[i],'b',b,'t'));
+const NI=(id,label,v)=>({id,label,type:'number',v,int:1});
+const CH={
+ atm:{title:'Withdrawing an amount from an ATM',desc:'Every step runs once, in order. Select any symbol to read it, or press the button to walk through the flowchart.',x:150,w:250,mem:false,
+  nodes:[T('s','Start'),P('a','Go to any local ATM'),IO('b','Insert/swipe your ATM card'),P('c','Press the language button that you want to choose'),IO('d','Enter the pin code number'),P('e','Press the account (Savings or Current) button from which you want to withdraw the money'),P('f','Press the cash withdrawal button'),IO('g','Enter the amount that you want to withdraw'),DS('h','Collect the amount from the ATM machine'),DS('i','Collect the statement from the ATM machine'),DS('j','Collect your ATM card'),T('z','Stop')],
+  edges:chn('s','a','b','c','d','e','f','g','h','i','j','z')},
+ inc:{title:'Accept a number, add 1 and display it',desc:'Input, then processing, then output: the I-P-O cycle from Day 1 as a flowchart.',x:150,w:220,inputs:[{...NI('n','Number',9)}],
+  nodes:[T('s','Start'),IO('a','Accept a number',(m,I)=>{m.number=I.n}),P('b','Add 1 to the number',m=>{m.number+=1}),DS('c','Display the number',(m,I,o)=>{o.push(fmt(m.number))}),T('z','Stop')],
+  edges:chn('s','a','b','c','z')},
+ eo:{title:'Is the number even or odd?',desc:'A number is even if it is divisible by 2. The decision tests whether the remainder is zero.',x:125,w:210,inputs:[{...NI('n','Number',7)}],
+  nodes:[T('s','Start'),IO('a','Accept a number',(m,I)=>{m.number=I.n}),P('b','Divide the number by 2',m=>{m.remainder=m.number%2}),D('d','Is the remainder equal to zero ?',m=>m.remainder===0,{w:230}),DS('od','Display ‘The Number is Odd’',(m,I,o)=>{o.push('The Number is Odd')}),T('z','Stop'),DS('ev','Display ‘The Number is Even’',(m,I,o)=>{o.push('The Number is Even')},{x:345,w:170,same:'d'})],
+  edges:[...chn('s','a','b','d'),E('d','r','ev','l','Yes'),E('d','b','od','t','No'),E('od','b','z','t'),E('ev','b','z','r',null,[[345,'@z']])]},
+ big:{title:'Largest of three numbers',desc:'Two or three decisions are chained. Try ties and different orders of A, B and C.',x:235,w:200,
+  inputs:[{id:'a',label:'A',type:'number',v:12},{id:'b',label:'B',type:'number',v:45},{id:'c',label:'C',type:'number',v:30}],
+  nodes:[T('s','Start'),IO('acc','Accept the three numbers, A, B, and C',(m,I)=>{m.A=I.a;m.B=I.b;m.C=I.c},{w:280}),D('d1','Is A > B ?',m=>m.A>m.B,{w:140}),D('d2','Is A > C ?',m=>m.A>m.C,{w:140}),DS('dC','Display C',(m,I,o)=>{o.push('Largest = '+fmt(m.C)+' (C)')},{w:110}),T('z','Stop'),
+   D('d3','Is B > C ?',m=>m.B>m.C,{w:140,x:405,same:'d1'}),DS('dB','Display B',(m,I,o)=>{o.push('Largest = '+fmt(m.B)+' (B)')},{w:110,x:565,same:'d1'}),DS('dA','Display A',(m,I,o)=>{o.push('Largest = '+fmt(m.A)+' (A)')},{w:110,x:65,same:'d2'})],
+  edges:[...chn('s','acc','d1'),E('d1','b','d2','t','Yes'),E('d1','r','d3','l','No'),E('d3','r','dB','l','Yes'),E('d3','b','dC','r','No',[[405,'@dC']]),E('d2','l','dA','r','Yes'),E('d2','b','dC','t','No'),E('dA','b','z','l',null,[[65,'@z']]),E('dB','b','z','r',null,[[565,'@z']]),E('dC','b','z','t')]},
+ grade:{title:'Remarks for a grade',desc:'Grade A: Excellent. Grade B: Very Good. Grade C: Good. Pick a grade the flowchart does not know, such as D, and see what happens.',x:100,w:170,
+  inputs:[{id:'g',label:'Grade',type:'select',v:'B',opts:[['A','A'],['B','B'],['C','C'],['D','D (not in the flowchart)']]}],
+  nodes:[T('s','Start'),IO('acc','Accept Grade',(m,I)=>{m.Grade=I.g},{w:150}),D('dA','Is Grade equal to A ?',m=>m.Grade==='A',{w:170}),D('dB','Is Grade equal to B ?',m=>m.Grade==='B',{w:170}),D('dC','Is Grade equal to C ?',m=>m.Grade==='C',{w:170}),T('z','Stop'),
+   DS('pE','Display ‘Excellent’',(m,I,o)=>{o.push('Excellent')},{x:300,same:'dA'}),DS('pV','Display ‘Very Good’',(m,I,o)=>{o.push('Very Good')},{x:300,same:'dB'}),DS('pG','Display ‘Good’',(m,I,o)=>{o.push('Good')},{x:300,same:'dC'})],
+  edges:[...chn('s','acc','dA'),E('dA','b','dB','t','No'),E('dB','b','dC','t','No'),E('dC','b','z','t','No'),E('dA','r','pE','l','Yes'),E('dB','r','pV','l','Yes'),E('dC','r','pG','l','Yes'),
+   E('pE','r','z','r',null,[[405,'@pE'],[405,'@z']]),E('pV','r','z','r',null,[[405,'@pV'],[405,'@z']]),E('pG','r','z','r',null,[[405,'@pG'],[405,'@z']])]},
+ sum:{title:'Sum of the first 10 natural numbers',desc:'N counts from 1 to 10 and each value is added to Sum. The loop is the "No" path of the decision.',x:190,w:170,
+  cols:[{k:'N',h:'N'},{k:'Sum',h:'Sum'}],
+  nodes:[T('s','Start'),P('n0','Let N = 0',m=>{m.N=0}),P('s0','Let Sum = 0',m=>{m.Sum=0},{rec:'init'}),P('inc','N = N + 1',m=>{m.N+=1}),P('add','Sum = Sum + N',m=>{m.Sum+=m.N},{rec:'iter'}),D('d','Is N = 10 ?',m=>m.N===10,{w:150}),DS('out','Display Sum',(m,I,o)=>{o.push('Sum = '+m.Sum)}),T('z','Stop')],
+  edges:[...chn('s','n0','s0','inc','add','d'),E('d','b','out','t','Yes'),E('out','b','z','t'),E('d','l','inc','l','No',[[40,'@d'],[40,'@inc']])]},
+ tbl:{title:'The table of 12',desc:'Prints the first ten multiples of 12. The display step is inside the loop, so it runs ten times.',x:200,w:190,
+  cols:[{k:'Number',h:'Number'},{k:'Result',h:'Result'}],
+  nodes:[T('s','Start'),P('n0','Let Number = 0',m=>{m.Number=0}),P('r0','Let Result = 0',m=>{m.Result=0},{rec:'init'}),P('inc','Number = Number + 1',m=>{m.Number+=1}),P('mul','Result = 12 * Number',m=>{m.Result=12*m.Number},{rec:'iter'}),DS('out','Display ‘12 * ’ Number ‘=’ Result',(m,I,o)=>{o.push(`12 * ${m.Number} = ${m.Result}`)},{w:250}),D('d','Is Number = 10 ?',m=>m.Number===10,{w:210}),T('z','Stop')],
+  edges:[...chn('s','n0','r0','inc','mul','out','d'),E('d','b','z','t','Yes'),E('d','l','inc','l','No',[[40,'@d'],[40,'@inc']])]},
+ fact:{title:'Factorial of N',desc:'Enter N (0 to 12). M counts from 1 up to N while factorial collects the product.',x:190,w:200,
+  inputs:[{...NI('n','N (0 to 12)',5)}],cols:[{k:'N',h:'N',once:1},{k:'factorial',h:'factorial'},{k:'M',h:'M'}],
+  nodes:[T('s','Start'),IO('acc','Accept N',(m,I)=>{m.N=I.n}),P('lm','Let M = 1',m=>{m.M=1}),P('lf','Let factorial = 1',m=>{m.factorial=1},{rec:'init'}),P('mul','factorial = factorial * M',m=>{m.factorial*=m.M}),D('d','Is M = N ?',m=>m.M===m.N,{w:150}),P('inc','M = M + 1',m=>{m.M+=1},{rec:'iter'}),
+   DS('disp','Display factorial',(m,I,o)=>{o.push('factorial = '+m.factorial)},{x:365,w:150,same:'d',rec:'iter',blank:['M']}),T('z','Stop',{x:365,below:'disp'})],
+  edges:[...chn('s','acc','lm','lf','mul','d'),E('d','r','disp','l','Yes'),E('d','b','inc','t','No'),E('disp','b','z','t'),E('inc','l','mul','l',null,[[40,'@inc'],[40,'@mul']])]},
+ pow:{title:'Base to the power of Exponent',desc:'Enter a Base and an Exponent (0 to 8). The loop multiplies Result by Base once per unit of Exponent.',x:170,w:210,
+  inputs:[{id:'b',label:'Base',type:'number',v:5},{...NI('e','Exponent (0 to 8)',2)}],cols:[{k:'Base',h:'Base',once:1},{k:'Result',h:'Result'},{k:'Exponent',h:'Exponent'}],
+  nodes:[T('s','Start'),P('lr','Let Result = 1',m=>{m.Result=1}),DS('p1','Display ‘Enter the base number’',(m,I,o)=>{o.push('Enter the base number')},{w:230}),IO('ab','Accept Base',(m,I)=>{m.Base=I.b}),DS('p2','Display ‘Enter the exponent’',(m,I,o)=>{o.push('Enter the exponent')},{w:230}),IO('ae','Accept Exponent',(m,I)=>{m.Exponent=I.e},{rec:'init'}),D('d','Is Exponent > 0 ?',m=>m.Exponent>0,{w:210}),P('mul','Result = Result * Base',m=>{m.Result*=m.Base}),P('dec','Exponent = Exponent - 1',m=>{m.Exponent-=1},{rec:'iter'}),
+   DS('out','Display ‘The Result is ’ Result',(m,I,o)=>{o.push('The Result is '+fmt(m.Result))},{x:385,w:150,same:'d'}),T('z','Stop',{x:385,below:'out'})],
+  edges:[...chn('s','lr','p1','ab','p2','ae','d'),E('d','b','mul','t','Yes'),E('mul','b','dec','t'),E('dec','l','d','l',null,[[30,'@dec'],[30,'@d']]),E('d','r','out','l','No'),E('out','b','z','t')]}
+};
+function layout(c){
+  const by={};c.byId=by;
+  c.nodes.forEach((n,i)=>{n.i=i;if(n.x==null)n.x=c.x;if(c.w&&!n.w&&n.k!=='t')n.w=c.w;geom(n);by[n.id]=n});
+  const G=38;let last=null;
+  c.nodes.forEach(n=>{
+    if(n.same)n.y=by[n.same].y;
+    else if(n.below){const b=by[n.below];n.y=b.y+b.h/2+G+n.h/2}
+    else{n.y=last?last.y+last.h/2+G+n.h/2:24+n.h/2;last=n}
+  });
+  let W=0,H=0;c.nodes.forEach(n=>{W=Math.max(W,n.x+n.w/2);H=Math.max(H,n.y+n.h/2)});
+  const anc=(n,s)=>s==='t'?[n.x,n.y-n.h/2]:s==='b'?[n.x,n.y+n.h/2]:s==='l'?[n.x-n.w/2,n.y]:[n.x+n.w/2,n.y];
+  c.edges.forEach(e=>{
+    const A=anc(by[e.a],e.as),B=anc(by[e.b],e.bs),via=(e.via||[]).map(p=>p.map(v=>typeof v==='string'?by[v.slice(1)].y:v));
+    via.forEach(p=>{W=Math.max(W,p[0])});
+    e.d='M'+[A,...via,B].map(p=>p.join(' ')).join('L');
+    if(e.l)e.lp=e.as==='r'?[A[0]+6,A[1]-7]:e.as==='l'?[A[0]-28,A[1]-7]:[A[0]+8,A[1]+17];
+  });
+  c.W=Math.ceil(W+18);c.H=Math.ceil(H+18);
+}
+Object.values(CH).forEach(layout);
+function nshape(n){
+  const {x,y,w,h}=n,l=x-w/2,r=x+w/2,t=y-h/2,b=y+h/2;let s;
+  if(n.k==='t')s=`<rect class="sh2" x="${l}" y="${t}" width="${w}" height="${h}" rx="${h/2}"/>`;
+  else if(n.k==='p')s=`<rect class="sh2" x="${l}" y="${t}" width="${w}" height="${h}" rx="3"/>`;
+  else if(n.k==='io')s=`<polygon class="sh2" points="${l+16},${t} ${r},${t} ${r-16},${b} ${l},${b}"/>`;
+  else if(n.k==='dsp')s=`<path class="sh2" d="M${l},${y}L${l+22},${t}H${r-20}A20,${h/2} 0 0 1 ${r-20},${b}H${l+22}Z"/>`;
+  else s=`<polygon class="sh2" points="${x},${t} ${r},${y} ${x},${b} ${l},${y}"/>`;
+  const tx=n.L.map((s2,i)=>`<tspan x="${x}" y="${y+(i-(n.L.length-1)/2)*17}">${esc(s2)}</tspan>`).join('');
+  return `<g class="fn" tabindex="0" role="button" aria-label="${esc(KN[n.k]+': '+n.t)}" data-i="${n.i}" style="--c:${KC[n.k]}">${s}<text>${tx}</text></g>`;
+}
+function svgOf(c,u){
+  return `<svg viewBox="0 0 ${c.W} ${c.H}" style="min-width:${Math.round(c.W*.72)}px" role="group" aria-label="${esc(c.title)}"><defs><marker id="fa${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#84838e"/></marker></defs>${c.edges.map((e,i)=>`<path class="fe" data-e="${i}" d="${e.d}" marker-end="url(#fa${u})"/>`).join('')}${c.edges.filter(e=>e.l).map(e=>`<text class="fl" x="${e.lp[0]}" y="${e.lp[1]}">${e.l}</text>`).join('')}${c.nodes.map(nshape).join('')}</svg>`;
+}
+function chartPanel(k,i){
+  const c=CH[k];
+  return `<div role="tabpanel" data-p="${k}" id="c-${k}"${i?' hidden':''}><h3 style="margin-top:0">${c.title}</h3><p class="k" style="font-size:13px;line-height:1.6;margin:0 0 14px;font-family:var(--body)">${c.desc}</p><div class="fcw" style="--fw:${Math.min(470,Math.max(300,c.W))}px"><div class="fcsvg" data-svg></div><div class="fcside"><div class="row" style="margin:0">${(c.inputs||[]).map(x=>inputHtml('c'+k,x)).join('')}<button class="btn go" data-run type="button">${c.inputs?'Run':'Walk through'}</button>${c.cols?'<button class="btn" data-fast type="button">Instant</button>':''}</div><div class="info" data-info style="min-height:0">Select any symbol to see what it does.</div>${c.mem===false?'':'<div class="mem" style="margin:0"><div data-vars>Stored: nothing yet</div><div data-out>Output: –</div></div>'}${c.cols?`<div class="tw dry" style="margin:0"><table data-dry><thead><tr><th>Iteration</th>${c.cols.map(x=>`<th>${x.h}</th>`).join('')}</tr></thead><tbody></tbody></table></div>`:''}</div></div></div>`;
+}
+function readC(k){
+  const o={};let ok=true;
+  CH[k].inputs.forEach(x=>{const e=$(`#i-c${k}-${x.id}`);if(x.type==='number'){const v=e.value.trim()===''?NaN:+e.value;if(!Number.isFinite(v)||(x.int&&!Number.isInteger(v)))ok=false;o[x.id]=v}else o[x.id]=e.value});
+  if(k==='fact'&&(o.n<0||o.n>12))ok=false;
+  if(k==='pow'&&(o.e<0||o.e>8))ok=false;
+  return ok?o:null;
+}
+async function runChart(k,fast){
+  const c=CH[k],box=$('#c-'+k);if(c.busy)return;
+  const info=$('[data-info]',box),vars=$('[data-vars]',box),oe=$('[data-out]',box),tb=$('[data-dry] tbody',box);
+  const I=c.inputs?readC(k):{};
+  if(!I){info.textContent='Check the input boxes: whole numbers are needed, within the range shown.';return}
+  c.busy=true;$$('[data-run],[data-fast]',box).forEach(b=>b.disabled=true);
+  const gs=$$('.fn',box),es=$$('.fe',box);gs.forEach(g=>g.classList.remove('on','vis'));es.forEach(x=>x.classList.remove('on'));
+  if(tb)tb.innerHTML='';
+  const m={},out=[];let iter=0,cur=c.nodes[0],guard=0,stuck=false;
+  if(vars){vars.textContent='Stored: nothing yet';oe.textContent='Output: –'}
+  while(cur){
+    if(++guard>(fast?600:90)){stuck=true;break}
+    gs.forEach(g=>g.classList.remove('on'));gs[cur.i].classList.add('on','vis');
+    const r=cur.run?cur.run(m,I,out):undefined;
+    if(cur.rec&&tb){
+      const tr=document.createElement('tr'),init=cur.rec==='init';
+      tr.innerHTML=`<td>${init?'Initial':'Iteration '+(++iter)}</td>`+c.cols.map(cl=>{const blank=(cl.once&&!init)||(cur.blank&&cur.blank.includes(cl.k))||m[cl.k]===undefined;return `<td>${blank?'':fmt(m[cl.k])}</td>`}).join('');
+      $$('tr',tb).forEach(x=>x.classList.remove('cur'));tr.className='cur';tb.append(tr);
+    }
+    if(vars){vars.textContent='Stored: '+(Object.entries(m).map(([n,v])=>`${n} = ${fmt(v)}`).join('   ')||'nothing yet');oe.textContent='Output: '+(out.length?out.join('\n        '):'–')}
+    info.innerHTML=`<b>${KN[cur.k]}.</b> ${esc(cur.t)}`+(cur.k==='d'?` → <b>${r?'Yes':'No'}</b>`:'');
+    if(!fast)await sleep(c.cols?300:550);
+    const e=cur.k==='d'?c.edges.find(x=>x.a===cur.id&&x.l===(r?'Yes':'No')):c.edges.find(x=>x.a===cur.id);
+    es.forEach(x=>x.classList.remove('on'));
+    if(!e){cur=null;break}
+    es[c.edges.indexOf(e)].classList.add('on');cur=c.byId[e.b];
+  }
+  if(stuck){info.textContent='Stopped: the loop never ends for these values.';if(oe)oe.textContent+='\n        (stopped, endless loop)'}
+  else info.innerHTML+=' &nbsp;· finished';
+  c.busy=false;$$('[data-run],[data-fast]',box).forEach(b=>b.disabled=false);
+}
+function buildCharts(box,keys){
+  box.innerHTML=keys.map((k,i)=>chartPanel(k,i)).join('');
+  keys.forEach(k=>{
+    const c=CH[k],p=$('#c-'+k);$('[data-svg]',p).innerHTML=svgOf(c,++uid);
+    $$('.fn',p).forEach(g=>{
+      const pick=()=>{if(c.busy)return;$$('.fn',p).forEach(x=>x.classList.toggle('on',x===g));const n=c.nodes[+g.dataset.i];$('[data-info]',p).innerHTML=`<b>${KN[n.k]}.</b> ${esc(n.t)}`};
+      g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+    });
+    $('[data-run]',p).onclick=()=>runChart(k,false);
+    const f=$('[data-fast]',p);if(f)f.onclick=()=>runChart(k,true);
+  });
+}
+buildCharts($('#seqPanels3'),['atm','inc']);tabs($('#seqLab3'));
+buildCharts($('#decPanels3'),['eo','big','grade']);tabs($('#decLab3'));
+buildCharts($('#loopPanels'),['sum','tbl']);tabs($('#loopLab'));
+buildCharts($('#dryPanels'),['fact','pow']);tabs($('#dryLab'));
 
-/* ===== Day 3 + Day 4: Chapter 2 interactions ===== */
-const evenRun=$('#d3-even-run');
-if(evenRun)evenRun.onclick=()=>{
-  const raw=$('#d3-even').value.trim(),n=Number(raw),list=$$('#d3-even-steps li');
-  list.forEach(x=>x.className='');
-  if(raw===''||!Number.isInteger(n)){ $('#d3-even-out').textContent='Enter a whole number.';return; }
-  list.forEach((x,i)=>x.className='done');
-  $('#d3-even-out').textContent='Remainder = '+(n%2)+'. '+(n%2===0?'The Number is Even':'The Number is Odd')+'.';
-};
-$('#d3-max-run').onclick=()=>{
-  const vals=['d3-a','d3-b','d3-c'].map(id=>Number($('#'+id).value));
-  const max=Math.max(...vals),which=['A','B','C'].filter((k,i)=>vals[i]===max);
-  $('#d3-max-out').textContent='Largest value = '+max+' (number '+which.join(' and ')+').';
-};
-let sumN=0,sumValue=0;
-function paintD4Sum(){
-  const body=$('#d4-sum-body');
-  body.innerHTML='<tr><td>Initial</td><td class="m">0</td><td class="m">0</td></tr>';
-  let n=0,s=0;
-  for(let i=1;i<=sumN;i++){n=i;s+=i;body.insertAdjacentHTML('beforeend','<tr><td>'+i+'</td><td class="m">'+n+'</td><td class="m">'+s+'</td></tr>')}
-  $('#d4-sum-out').textContent='N = '+sumN+' · Sum = '+sumValue+(sumN===10?' · complete':'');
-}
-$('#d4-sum-step').onclick=()=>{
-  if(sumN<10){sumN++;sumValue+=sumN;paintD4Sum()}
-};
-$('#d4-sum-run').onclick=()=>{sumN=10;sumValue=55;paintD4Sum()};
-$('#d4-sum-reset').onclick=()=>{sumN=0;sumValue=0;paintD4Sum()};
-$('#d4-power-run').onclick=()=>{
-  const b=Number($('#d4-base').value),e=Number($('#d4-exp').value);
-  if(!Number.isFinite(b)||!Number.isInteger(e)||e<0){$('#d4-power-out').textContent='Enter a valid base and a non-negative whole-number exponent.';return}
-  let result=1;for(let i=0;i<e;i++)result*=b;
-  $('#d4-power-out').textContent=b+' raised to '+e+' = '+result;
-};
-const D4Q=[
- ['What does a loop do?','Repeats a set of steps',['Ends the program immediately','Converts a flowchart to code','Stores a single input'],'The chapter describes repetitive processes as steps repeated a definite or indefinite number of times.'],
- ['What are the initial values in the sum-of-first-10 example?','N = 0 and Sum = 0',['N = 1 and Sum = 1','N = 10 and Sum = 0','N = 0 and Sum = 10'],'Both variables are initialized to 0 before the loop.'],
- ['When does the sum loop stop?','When N becomes 10',['When Sum becomes 10','When N becomes 0','After 5 iterations'],'The flowchart checks whether N is equal to 10.'],
- ['What is the sum of the first 10 natural numbers?','55',['45','50','60'],'The dry-run table ends with N = 10 and Sum = 55.'],
- ['What is 5 factorial?','120',['25','60','100'],'The factorial dry run multiplies 1 × 2 × 3 × 4 × 5 = 120.'],
- ['In the power example, what happens to Exponent each iteration?','It decreases by 1',['It increases by 1','It doubles','It stays unchanged'],'The flowchart subtracts 1 from Exponent after multiplying Result by Base.']
+/* symbol explorer */
+const SYMS=[
+ ['Input','<polygon points="18,6 78,6 66,38 6,38"/>','Input. The step where data is accepted, such as "Accept a number".','var(--in)'],
+ ['Processing','<rect x="8" y="6" width="68" height="32"/>','Processing. A calculation or an action, such as "Add 1 to the number".','var(--pr)'],
+ ['Output','<path d="M6,22L24,6H62A14,16 0 0 1 62,38H24Z"/>','Output. A result is displayed or handed to the user.','var(--out)'],
+ ['Decision','<polygon points="42,3 80,22 42,41 4,22"/>','Decision. Contains a condition. It has one inflow and two outflows, Yes and No.','var(--accent)'],
+ ['Procedure / Subroutine','<rect x="8" y="6" width="68" height="32"/><path d="M16 6V38M68 6V38"/>','Procedure or subroutine. A step that stands for a separate set of steps.','var(--pr)'],
+ ['Flow lines','<path d="M8 22H68"/><path d="M60 15L70 22L60 29"/>','Flow lines. Connect the steps of a flowchart and indicate the sequence in which the steps are to be performed.','var(--muted)'],
+ ['Initiator / Terminator','<rect x="6" y="8" width="72" height="28" rx="14"/>','Initiator or terminator. Indicates the beginning or end of a flowchart.','var(--muted)'],
+ ['On page connector','<ellipse cx="42" cy="22" rx="22" ry="17"/>','On page connector. Connects one step in a flowchart to another step on the same page.','var(--accent)'],
+ ['Off page connector','<polygon points="24,4 60,4 60,28 42,40 24,28"/>','Off page connector. Connects one step in a flowchart to another step on a different page.','var(--accent)'],
+ ['Annotation','<path d="M72 8H18V36H72"/><path d="M24 8V36"/>','Annotation. Used to insert comments in a flowchart. Comments can explain the steps.','var(--muted)']
 ];
-function runD4Quiz(){
-  let score=0,done=0;
-  $('#d4-score').textContent='Score: 0 / '+D4Q.length;
-  $('#d4-quiz').innerHTML=D4Q.map((q,i)=>{
-    const opts=[q[1],...q[2]].map((t,j)=>({t,ok:j===0})).sort((a,b)=>((a.t.length*5+i)%7)-((b.t.length*5+i)%7));
-    return '<div class="q"><h4><span>Q'+(i+1)+'</span>'+q[0]+'</h4><div class="opts">'+opts.map(o=>'<button type="button" data-ok="'+o.ok+'">'+o.t+'</button>').join('')+'</div><p class="why">'+q[3]+'</p></div>';
-  }).join('');
-  $$('.q',$('#d4-quiz')).forEach(box=>$$('button',box).forEach(btn=>btn.onclick=()=>{
-    if(box.classList.contains('done'))return;
-    box.classList.add('done');
-    $$('button',box).forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
-    if(btn.dataset.ok==='true')score++;else btn.classList.add('bad');
-    done++;$('#d4-score').textContent='Score: '+score+' / '+D4Q.length+(done===D4Q.length?' · complete':'');
-  }));
-}
-$('#d4-retry').onclick=runD4Quiz;runD4Quiz();paintD4Sum();
+$('#symG').innerHTML=SYMS.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}" style="--c:${s[3]}"><svg viewBox="0 0 84 44" aria-hidden="true">${s[1]}</svg>${s[0]}</button>`).join('');
+$$('#symG button').forEach(b=>b.onclick=()=>{$$('#symG button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#symInfo').textContent=SYMS[+b.dataset.i][2]});
+
+/* rules */
+const RULES=['The entire logic of a flowchart should be represented using standard symbols.','The flowchart should be clear, precise and easy to follow.','The flowchart should have only one start point and one end point.','The steps should follow a top-to-bottom or left-to-right approach.','All necessary inputs should be listed in logical order.','The start and stop symbols should have only a single flow line.','The input, process, output and display symbols should have at least two flow lines: one from the previous symbol and one to the next symbol.','The decision symbol should have one flow line flowing into it and two flow lines flowing out of it, one for each possible decision.','Flowcharts should use page connectors if they extend over multiple pages.','It is useful to test the logic of the flowchart with some sample values.'];
+$('#rules3').innerHTML=RULES.map((r,i)=>`<li style="--c:${['var(--in)','var(--pr)','var(--out)','var(--accent)'][i%4]}"><span><b style="font-family:var(--mono);color:var(--muted);margin-right:8px">${String(i+1).padStart(2,'0')}</b>${r}</span></li>`).join('');
+
+/* exercises (Day 3) */
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const EXS=[
+ {q:'Draw a flowchart that accepts two numbers and checks if the first is divisible by the second.',ins:[['First number',24],['Second number',6]],f:(a,b)=>b===0?'Cannot divide by zero':`${fmt(a)} is ${a%b===0?'':'not '}divisible by ${fmt(b)}`,
+  sol:['Start','Accept two numbers, A and B (input)','Is the remainder of A / B equal to zero ? (decision)','Yes: Display ‘A is divisible by B’ (output)','No: Display ‘A is not divisible by B’ (output)','Stop']},
+ {q:'Draw a flowchart to enter a number from 1 to 7 and display the corresponding day of the week.',hint:'Hint: 1 = Sunday',ins:[['Number (1 to 7)',3]],f:n=>Number.isInteger(n)&&n>=1&&n<=7?DAYS[n-1]:'Enter a whole number from 1 to 7',
+  sol:['Start','Accept the number N (input)','Is N = 1 ? Yes: Display ‘Sunday’ and go to Stop','No: is N = 2 ? Yes: Display ‘Monday’ and go to Stop','Repeat the same test for 3 (Tuesday), 4 (Wednesday), 5 (Thursday), 6 (Friday) and 7 (Saturday), like the grade flowchart','Stop']},
+ {q:'Draw a flowchart that accepts three numbers and displays the least of these numbers.',ins:[['A',8],['B',3],['C',5]],f:(a,b,c)=>`Least = ${fmt(Math.min(a,b,c))}`,
+  sol:['Start','Accept three numbers, A, B and C (input)','Is A < B ? Yes: go to the next step. No: go to step 5','Is A < C ? Yes: Display A. No: Display C. Then go to Stop','Is B < C ? Yes: Display B. No: Display C','Stop']},
+ {q:'Draw a flowchart to accept two numbers and any one of the following characters: +, -, *, and /. Based on the character entered, the numbers should be added, subtracted, multiplied, or divided and the result should be displayed.',ins:[['First number',12],['Second number',4],['Character','+','sel',['+','-','*','/']]],
+  f:(a,b,o)=>o==='/'&&b===0?'Cannot divide by zero':`Result = ${fmt(o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:a/b)}`,
+  sol:['Start','Accept two numbers, A and B, and a character (input)','Is the character + ? Yes: Result = A + B','No: is it - ? Yes: Result = A - B','No: is it * ? Yes: Result = A * B','No: is it / ? Yes: Result = A / B','Display Result (output)','Stop']},
+ {q:'Draw a flowchart to accept the radius and calculate the area of a circle by using the formula Area of circle = Pi * r2, where Pi = 22 / 7 and r is the radius of the circle.',ins:[['Radius',7]],f:r=>`Area = ${fmt(22/7*r*r)}`,
+  sol:['Start','Let Pi = 22 / 7','Accept the radius r (input)','Area = Pi * r * r (processing)','Display Area (output)','Stop']}
+];
+$('#exs3').innerHTML=EXS.map((x,i)=>`<div class="ex"><h3><span>Exercise ${i+1}</span></h3><p>${x.q}</p>${x.hint?`<p class="hint"><strong>${x.hint}</strong></p>`:''}<textarea id="n3${i+1}" placeholder="Describe your flowchart here, one box per line, for example: Start, Accept ..., Stop" aria-label="Your flowchart for exercise ${i+1}"></textarea><div class="try">${x.ins.map((n,j)=>n[2]==='sel'?`<label>${n[0]}<select id="x3${i}_${j}">${n[3].map(o=>`<option${o===n[1]?' selected':''}>${o}</option>`).join('')}</select></label>`:`<label>${n[0]}<input type="number" step="any" id="x3${i}_${j}" value="${n[1]}"></label>`).join('')}<button class="btn" type="button" id="x3go${i}">Test</button><span class="out" id="x3o${i}"></span></div><details class="sol"><summary>Sample answer (mine)</summary><div><ol>${x.sol.map(s=>`<li>${s}</li>`).join('')}</ol></div></details></div>`).join('');
+EXS.forEach((x,i)=>{
+  const t=$('#n3'+(i+1));t.value=store.get('p3-n3'+(i+1),'');t.addEventListener('input',()=>store.set('p3-n3'+(i+1),t.value));
+  $('#x3go'+i).onclick=()=>{const v=x.ins.map((n,j)=>{const e=$(`#x3${i}_${j}`);return n[2]==='sel'?e.value:(e.value.trim()===''?NaN:+e.value)});$('#x3o'+i).textContent=v.some(a=>typeof a==='number'&&!Number.isFinite(a))?'Enter a number in every box':x.f(...v)};
+});
+
+/* Day 4 challenge */
+$('#prGo').onclick=()=>{
+  const want=[[3,2],[9,1],[27,0]];let good=0;
+  want.forEach((w,i)=>{const r=$('#pr'+(i+1)),e=$('#pe'+(i+1));const ok=r.value.trim()!==''&&e.value.trim()!==''&&+r.value===w[0]&&+e.value===w[1];if(ok)good++;[r,e].forEach(x=>x.style.borderColor=ok?'var(--in)':'var(--out)')});
+  $('#prOut').textContent=good===3?'Correct. All three iterations match.':`${good} of 3 rows correct. Red boxes need another look.`;
+};
+
+/* summaries and quizzes */
+const paintSum=(id,a)=>{$(id).innerHTML=a.map((s,i)=>`<li style="--c:${['var(--in)','var(--pr)','var(--out)'][i%3]}">${s}</li>`).join('')};
+paintSum('#sumList3',['Flowcharts are used to represent the programming logic in a graphical form. They help depict the logic in a step-by-step process.','A flowchart is created using a set of symbols, and the flow of the process is indicated with arrows connecting the symbols.','Each symbol represents an activity to be performed to solve the problem.','Every symbol except the decision and the flow lines has one inflow and one outflow. A decision has one inflow and two outflows.','The ANSI rules ask for standard symbols, one start and one end, and a top-to-bottom or left-to-right flow.']);
+paintSum('#sumList4',['The repetitive steps involved in a process can be implemented by using loops.','The concept of a dry run can be used to perform a logic check and understand the flow of control.','The dry run provides a step-by-step evaluation of values in a program.','In the four examples the loop is controlled by a test such as N = 10, Number = 10, M = N or Exponent > 0.']);
+mkQuiz($('#quiz3'),$('#score3'),$('#qReset3'),[
+ ['What is a flowchart?','A graphical representation of the logic that solves a problem',['A list of machine instructions','A program written in a high-level language','A table of sample values'],'It uses symbols joined by arrows to show the steps.'],
+ ['Which symbol contains a condition?','The diamond (decision)',['The rectangle (processing)','The parallelogram (input)','The rounded box (terminator)'],'A decision holds a condition and has a Yes path and a No path.'],
+ ['How many outflows does a decision symbol have?','Two',['One','Three','None'],'One for each possible outcome, true or false.'],
+ ['Which symbol marks the beginning or end of a flowchart?','The initiator/terminator (rounded box)',['The on page connector','The annotation','The procedure symbol'],'Every flowchart has one start point and one end point.'],
+ ['Which symbol joins a step to another step on a different page?','The off page connector',['The on page connector','The annotation','The flow line'],'The on page connector is for steps on the same page.'],
+ ['In the even or odd flowchart, what happens for the number 10?','The remainder is 0, so it displays ‘The Number is Even’',['It displays ‘The Number is Odd’','It displays nothing','The flowchart never stops'],'10 divided by 2 leaves remainder 0, so the Yes path is taken.'],
+ ['In the grade flowchart, what happens for grade D?','Nothing is displayed and the flowchart reaches Stop',['It displays ‘Good’','It displays ‘Excellent’','It displays an error'],'D fails all three tests, so every No path leads to Stop.'],
+ ['In the largest of three flowchart, which value is displayed for A = 5, B = 9, C = 7?','B',['A','C','Nothing'],'A > B is No, then B > C is Yes, so Display B.']
+]);
+mkQuiz($('#quiz4'),$('#score4'),$('#qReset4'),[
+ ['Which test ends the loop in the sum of the first 10 natural numbers?','Is N = 10 ?',['Is Sum = 10 ?','Is N = 0 ?','Is Sum = 55 ?'],'When N reaches 10 the Yes path breaks the loop and displays Sum.'],
+ ['What is Sum after iteration 4 of that flowchart?','10',['6','15','4'],'1 + 2 + 3 + 4 = 10.'],
+ ['In the table of 12, what is Result in iteration 7?','84',['72','96','7'],'12 * 7 = 84.'],
+ ['What is the factorial of 5, as in the chapter dry run?','120',['25','60','24'],'1 * 2 * 3 * 4 * 5 = 120.'],
+ ['What does M do in the factorial flowchart?','It is a counter that goes from 1 up to N',['It stores the answer','It is the input number','It is the exponent'],'Each pass multiplies factorial by M and then increments M.'],
+ ['Base 5 and Exponent 2: what is Result after iteration 2 in the power flowchart?','25',['10','5','7'],'Result goes 1, 5, 25 and Exponent goes 2, 1, 0.'],
+ ['What is the purpose of a dry run?','To check the logic by evaluating values step by step',['To make the program run faster','To translate the flowchart into machine language','To add more symbols to the flowchart'],'It is a logic check that shows the flow of control and the output for sample values.'],
+ ['In the power flowchart, what happens when Exponent is 0?','The loop body is skipped and Result stays 1',['The loop runs once','The flowchart never stops','Result becomes 0'],'Exponent > 0 is No straight away, so it displays ‘The Result is 1’.']
+]);
 
 /* ===== days, nav, scrollspy, progress ===== */
 const nav=$('#nav');
@@ -1297,73 +1480,6 @@ $('#scrim').onclick=()=>drawer(false);
 $('#nav').addEventListener('click',e=>{if(e.target.closest('a'))drawer(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 route();
-})();
-</script>
-<script>
-/* Independent day navigation fallback: keeps the notes accessible if another
-   interactive component throws an error during the main script startup. */
-(function(){
-  const nav=document.getElementById('nav');
-  const toc=document.getElementById('toc');
-  const views=[...document.querySelectorAll('.dayview[data-day]')];
-  const dayLinks=[...document.querySelectorAll('.day[data-day]')];
-  if(!nav||!views.length||!dayLinks.length)return;
-  function showDay(day,scrollTarget){
-    const view=views.find(v=>Number(v.dataset.day)===Number(day));
-    if(!view)return;
-    views.forEach(v=>{v.hidden=v!==view;});
-    dayLinks.forEach(a=>{
-      const active=Number(a.dataset.day)===Number(day);
-      a.classList.toggle('cur',active);
-      if(active)a.setAttribute('aria-current','page');
-      else a.removeAttribute('aria-current');
-    });
-    if(toc){
-      const sections=[...view.querySelectorAll('section[data-title]')];
-      toc.innerHTML=sections.map((s,i)=>
-        '<li><a href="#'+s.id+'" data-s="'+s.id+'"><span>'+String(i).padStart(2,'0')+'</span>'+s.dataset.title+'</a></li>'
-      ).join('');
-    }
-    const hash='day-'+day;
-    if(location.hash!=='#'+hash && !scrollTarget){
-      history.replaceState(null,'','#'+hash);
-    }
-    requestAnimationFrame(()=>{
-      if(scrollTarget){
-        const target=document.getElementById(scrollTarget);
-        if(target)target.scrollIntoView({behavior:'auto',block:'start'});
-        else window.scrollTo(0,0);
-      }else window.scrollTo(0,0);
-    });
-  }
-  nav.addEventListener('click',function(event){
-    const link=event.target.closest('a[href^="#"]');
-    if(!link)return;
-    const href=link.getAttribute('href').slice(1);
-    const dayMatch=href.match(/^day-([1-4])$/);
-    if(dayMatch){
-      event.preventDefault();
-      showDay(Number(dayMatch[1]));
-      return;
-    }
-    const target=document.getElementById(href);
-    const owner=target&&target.closest('.dayview[data-day]');
-    if(owner){
-      event.preventDefault();
-      showDay(Number(owner.dataset.day),href);
-      history.replaceState(null,'','#'+href);
-    }
-  });
-  window.addEventListener('hashchange',function(){
-    const hash=location.hash.slice(1);
-    const dayMatch=hash.match(/^day-([1-4])$/);
-    if(dayMatch){showDay(Number(dayMatch[1]));return;}
-    const target=document.getElementById(hash);
-    const owner=target&&target.closest('.dayview[data-day]');
-    if(owner)showDay(Number(owner.dataset.day),hash);
-  });
-  const initial=location.hash.match(/^#day-([1-4])$/);
-  showDay(initial?Number(initial[1]):1);
 })();
 </script>
 </body></html>
