@@ -1199,7 +1199,7 @@ mkQuiz($('#quiz2'),$('#score2'),$('#qReset2'),[
 /* ===== Day 3 + Day 4: Chapter 2 interactions ===== */
 const evenRun=$('#d3-even-run');
 if(evenRun)evenRun.onclick=()=>{
-  const raw=$('#d3-even').value.trim(),n=Number(raw),list=$('#d3-even-steps li');
+  const raw=$('#d3-even').value.trim(),n=Number(raw),list=$$('#d3-even-steps li');
   list.forEach(x=>x.className='');
   if(raw===''||!Number.isInteger(n)){ $('#d3-even-out').textContent='Enter a whole number.';return; }
   list.forEach((x,i)=>x.className='done');
@@ -1244,10 +1244,10 @@ function runD4Quiz(){
     const opts=[q[1],...q[2]].map((t,j)=>({t,ok:j===0})).sort((a,b)=>((a.t.length*5+i)%7)-((b.t.length*5+i)%7));
     return '<div class="q"><h4><span>Q'+(i+1)+'</span>'+q[0]+'</h4><div class="opts">'+opts.map(o=>'<button type="button" data-ok="'+o.ok+'">'+o.t+'</button>').join('')+'</div><p class="why">'+q[3]+'</p></div>';
   }).join('');
-  $('.q',$('#d4-quiz')).forEach(box=>$('button',box).forEach(btn=>btn.onclick=()=>{
+  $$('.q',$('#d4-quiz')).forEach(box=>$$('button',box).forEach(btn=>btn.onclick=()=>{
     if(box.classList.contains('done'))return;
     box.classList.add('done');
-    $('button',box).forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
+    $$('button',box).forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('ok')});
     if(btn.dataset.ok==='true')score++;else btn.classList.add('bad');
     done++;$('#d4-score').textContent='Score: '+score+' / '+D4Q.length+(done===D4Q.length?' · complete':'');
   }));
