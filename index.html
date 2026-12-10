@@ -1299,4 +1299,71 @@ addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
 route();
 })();
 </script>
+<script>
+/* Independent day navigation fallback: keeps the notes accessible if another
+   interactive component throws an error during the main script startup. */
+(function(){
+  const nav=document.getElementById('nav');
+  const toc=document.getElementById('toc');
+  const views=[...document.querySelectorAll('.dayview[data-day]')];
+  const dayLinks=[...document.querySelectorAll('.day[data-day]')];
+  if(!nav||!views.length||!dayLinks.length)return;
+  function showDay(day,scrollTarget){
+    const view=views.find(v=>Number(v.dataset.day)===Number(day));
+    if(!view)return;
+    views.forEach(v=>{v.hidden=v!==view;});
+    dayLinks.forEach(a=>{
+      const active=Number(a.dataset.day)===Number(day);
+      a.classList.toggle('cur',active);
+      if(active)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if(toc){
+      const sections=[...view.querySelectorAll('section[data-title]')];
+      toc.innerHTML=sections.map((s,i)=>
+        '<li><a href="#'+s.id+'" data-s="'+s.id+'"><span>'+String(i).padStart(2,'0')+'</span>'+s.dataset.title+'</a></li>'
+      ).join('');
+    }
+    const hash='day-'+day;
+    if(location.hash!=='#'+hash && !scrollTarget){
+      history.replaceState(null,'','#'+hash);
+    }
+    requestAnimationFrame(()=>{
+      if(scrollTarget){
+        const target=document.getElementById(scrollTarget);
+        if(target)target.scrollIntoView({behavior:'auto',block:'start'});
+        else window.scrollTo(0,0);
+      }else window.scrollTo(0,0);
+    });
+  }
+  nav.addEventListener('click',function(event){
+    const link=event.target.closest('a[href^="#"]');
+    if(!link)return;
+    const href=link.getAttribute('href').slice(1);
+    const dayMatch=href.match(/^day-([1-4])$/);
+    if(dayMatch){
+      event.preventDefault();
+      showDay(Number(dayMatch[1]));
+      return;
+    }
+    const target=document.getElementById(href);
+    const owner=target&&target.closest('.dayview[data-day]');
+    if(owner){
+      event.preventDefault();
+      showDay(Number(owner.dataset.day),href);
+      history.replaceState(null,'','#'+href);
+    }
+  });
+  window.addEventListener('hashchange',function(){
+    const hash=location.hash.slice(1);
+    const dayMatch=hash.match(/^day-([1-4])$/);
+    if(dayMatch){showDay(Number(dayMatch[1]));return;}
+    const target=document.getElementById(hash);
+    const owner=target&&target.closest('.dayview[data-day]');
+    if(owner)showDay(Number(owner.dataset.day),hash);
+  });
+  const initial=location.hash.match(/^#day-([1-4])$/);
+  showDay(initial?Number(initial[1]):1);
+})();
+</script>
 </body></html>
