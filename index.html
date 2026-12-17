@@ -280,7 +280,7 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
 <div id="scrim" hidden></div>
 <div class="shell gutter" id="top-of-page">
   <nav id="nav" aria-label="Sections">
-    <div class="days"><a class="day cur" data-day="1" href="#day-1" aria-current="page">Day 1</a><a class="day" data-day="2" href="#day-2">Day 2</a><a class="day" data-day="3" href="#day-3">Day 3</a><a class="day" data-day="4" href="#day-4">Day 4</a></div>
+    <div class="days"><a class="day cur" data-day="1" href="#day-1" aria-current="page">Day 1</a><a class="day" data-day="2" href="#day-2">Day 2</a><a class="day" data-day="3" href="#day-3">Day 3</a><a class="day" data-day="4" href="#day-4">Day 4</a><a class="day" data-day="5" href="#day-5">Day 5</a></div>
     <ol id="toc"></ol>
   </nav>
   <main>
@@ -491,14 +491,14 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
       <p>Pseudocode is a detailed yet readable description of what an algorithm must do, expressed in a formally styled natural language rather than in a programming language. It is used as an initial step in developing a program and gives programmers a detailed template for writing instructions in a specific language.</p>
       <p>Here is the product algorithm in three forms. Hover a row to follow one step across them.</p>
       <div class="tw"><table><thead><tr><th>Algorithm</th><th>Pseudocode</th><th>Python (example)</th></tr></thead><tbody>
-        <tr class="al"><td>Step 1: Start the algorithm</td><td class="m">BEGIN</td><td class="m"># program starts</td></tr>
-        <tr class="al"><td>Step 2: Get the first number</td><td class="m">INPUT first</td><td class="m">first = float(input())</td></tr>
-        <tr class="al"><td>Step 3: Get the second number</td><td class="m">INPUT second</td><td class="m">second = float(input())</td></tr>
-        <tr class="al"><td>Step 4: Multiply the two numbers</td><td class="m">result = first × second</td><td class="m">result = first * second</td></tr>
-        <tr class="al"><td>Step 5: Display the result</td><td class="m">DISPLAY result</td><td class="m">print(result)</td></tr>
-        <tr class="al"><td>Step 6: End the algorithm</td><td class="m">END</td><td class="m"># program ends</td></tr>
+        <tr class="al"><td>Step 1: Start the algorithm</td><td class="m">begin</td><td class="m"># program starts</td></tr>
+        <tr class="al"><td>Step 2: Get the first number</td><td class="m">accept nFirst</td><td class="m">first = float(input())</td></tr>
+        <tr class="al"><td>Step 3: Get the second number</td><td class="m">accept nSecond</td><td class="m">second = float(input())</td></tr>
+        <tr class="al"><td>Step 4: Multiply the two numbers</td><td class="m">compute nResult as nFirst * nSecond</td><td class="m">result = first * second</td></tr>
+        <tr class="al"><td>Step 5: Display the result</td><td class="m">display nResult</td><td class="m">print(result)</td></tr>
+        <tr class="al"><td>Step 6: End the algorithm</td><td class="m">end</td><td class="m"># program ends</td></tr>
       </tbody></table></div>
-      <p class="k" style="margin-top:-6px">The pseudocode keywords and the Python column are examples of mine. The chapter gives no pseudocode sample.</p>
+      <p class="k" style="margin-top:-6px">The pseudocode (using the Chapter 3 keywords) and the Python column are examples of mine.</p>
       <div class="cols">
         <div class="card" style="--c:var(--in)"><h4>Advantages</h4><ul class="plain" style="margin:0"><li>Easy and fast to write, as it uses English-like statements.</li><li>Needs no rewriting if steps change, because each step is independent of the other.</li><li>Converts to a program in any language, since both are sequential statements using a defined set of keywords.</li></ul></div>
         <div class="card" style="--c:var(--out)"><h4>Limitations</h4><ul class="plain" style="margin:0"><li>No graphical representation, so complex logic can be hard to follow.</li><li>Too many nested conditions are hard to understand.</li></ul></div>
@@ -823,7 +823,28 @@ tr.al:hover td{background:var(--raised);color:var(--fg)}
       <div class="foot"><span>Day 4 · Loops and the dry run</span><span>Chapter 2 is complete. Share the next chapter for Day 5.</span></div>
     </section>
   </div>
-  </main>
+  <div class="dayview" data-day="5" id="d5" hidden>
+<section class="hero" id="d5-intro" data-title="Overview"><div class="eb">DAY 5 · CHAPTER 3</div><h1>Programming logic using <strong>Pseudocode</strong></h1><p class="lead">Before we write a program, we need to derive a procedure to solve the problem. Pseudocode gives programmers a detailed template for writing instructions in a specific programming language. This chapter covers variables and constants, data types, operators and decision making.</p></section>
+<section class="sec" id="d5-kw" data-title="Keywords"><div class="sh"><span class="eb">01</span><h2>Keywords of Pseudocode</h2></div><p>Once the pseudocode is verified, it can be converted into a program using the vocabulary and syntax of a programming language.</p><div class="tw"><table><thead><tr><th>Keyword</th><th>Usage</th></tr></thead><tbody><tr><td class=m>//</td><td>A comment entry. Each comment line starts with //</td></tr><tr><td class=m>begin … end</td><td>All steps are written inside this block</td></tr><tr><td class=m>accept</td><td>Accepts input: accept UserName</td></tr><tr><td class=m>compute</td><td>Calculates an expression: compute sum as 10 + 30</td></tr><tr><td class=m>display</td><td>Displays output: display ‘Welcome to my kingdom’</td></tr><tr><td class=m>if … else</td><td>Decision construct</td></tr><tr><td class=m>repeat … until</td><td>Loop with the test at the bottom</td></tr><tr><td class=m>while</td><td>Loop with the test at the top</td></tr><tr><td class=m>for( ; ; )</td><td>Initialise, test and increment in one line</td></tr><tr><td class=m>call subroutine_name</td><td>Invokes a subroutine or procedure</td></tr></tbody></table></div><h3>In more detail (my explanation)</h3><ul class="plain"><li>Think of most programs as three moves: <code>accept</code> (input), <code>compute</code> (process), <code>display</code> (output).</li><li>Pseudocode is not run by a computer. Its job is to let you check the logic before worrying about a language’s syntax.</li><li><code>while</code> tests first, so its body may run zero times. <code>repeat…until</code> tests last, so its body runs at least once and stops when the condition becomes true.</li></ul><h3>Rules followed in these notes</h3><ul class="plain"><li>Start the program with <code>begin</code> and finish with <code>end</code>.</li><li>Declare every variable with its type before use.</li><li>Use meaningful names with a type prefix: <code>nTotal</code>, <code>cName</code>.</li><li>Write one statement per line, using <code>accept</code>, <code>compute</code> and <code>display</code>.</li><li>Put each <code>if</code>, <code>else</code> and <code>switch</code> block between its own <code>begin</code> and <code>end</code>, and indent it.</li><li>Use <code>=</code> to assign and <code>==</code> to compare.</li><li>Give a value to a variable before reading it, and check for invalid input such as a zero divisor.</li><li>Explain non-obvious steps with <code>//</code> comments.</li></ul></section>
+<section class="sec" id="d5-var" data-title="Variables"><div class="sh"><span class="eb">02</span><h2>Variables and Constants</h2></div><p>A value entered by a user is stored in a memory location with a user-friendly name. A <strong>variable</strong> holds one value at a time, which can vary during execution. A <strong>constant</strong> holds a value that stays fixed.</p><div class="lab"><span class="tag">Interactive · variables in memory</span><div class="row"><label>first_number<input type="number" id="m1" value="10"></label><label>second_number<input type="number" id="m2" value="15"></label></div><div class="cols" id="mem5"></div><div class="out">Sum = first_number + second_number</div></div><details><summary>Just a minute: SpeedEx delivers a different number of letters each day, for a $5 carrying charge. Which is variable and which constant?</summary><div>Variable: number of letters. Constant: carrying charge.</div></details><h3>In more detail (my explanation)</h3><ul class="plain"><li>A variable is like a labelled box: the name is the label, the value is the content, and the address is where the box sits.</li><li>Assigning a new value replaces the old one. After <code>nAge = 35</code> and then <code>nAge = 36</code>, only 36 remains.</li><li>Naming a fixed value, such as a carrying charge, means you change it in one place only.</li></ul></section>
+<section class="sec" id="d5-type" data-title="Data types"><div class="sh"><span class="eb">03</span><h2>Data Types and Declaring Variables</h2></div><div class="cols"><div class="card" style="--c:var(--in)"><h4>Numeric</h4><p>Only numbers, such as age or price. Can be used in arithmetic.</p></div><div class="card" style="--c:var(--out)"><h4>Character</h4><p>Letters, numbers and special characters, such as a name or address. Not used for calculation.</p></div></div><p>Declare a variable before using it, so that memory is allocated. Naming guidelines:</p><ul class="plain"><li>The first letter may show the data type: <code>cName</code>, <code>nAge</code> (Hungarian notation).</li><li>The name should describe its purpose: <code>nScore</code>.</li><li>No spaces or symbols, but underscores are allowed: <code>nBasic_Salary</code>.</li><li>Capitalise each word: <code>nTotalScore</code>.</li></ul><div class="lab"><span class="tag">Interactive · check a variable name</span><div class="row"><label>Name<input type="text" id="vn" value="nTotalScore"></label></div><div class="out" id="vo"></div></div><p class="note"><b>Note (mine):</b> The chapter prints “Charles Simyoni Hungarion Notation”. The usual spelling is Charles Simonyi and Hungarian notation.</p><h3>Assigning values</h3><p>Assign a value before use, either by direct assignment (<code>=</code> or <code>compute … as</code>) or with <code>accept</code>.</p><div class="mem">begin
+  numeric nHeight, nAge, nCounter
+  character cCode
+  nHeight = 172
+  nAge = 35
+  nCounter = nAge + 10
+  cCode = ‘XYZ’
+  display ‘Enter your age:’
+  accept nAge
+end</div><h3>In more detail (my explanation)</h3><ul class="plain"><li>The type tells the computer what a value is for. A phone number is made of digits but is best stored as character data, because you never add two phone numbers.</li><li>Declaring reserves memory; assigning puts a value in it. These are separate steps.</li><li><code>nCounter = nAge + 10</code> reads the current value of <code>nAge</code> (35) and stores 45.</li></ul></section>
+<section class="sec" id="d5-arith" data-title="Arithmetic"><div class="sh"><span class="eb">04</span><h2>Arithmetic Operators</h2></div><div class="tw"><table><thead><tr><th>Operator</th><th>Does</th><th>Example (nNum = 4)</th><th>After</th></tr></thead><tbody><tr><td class=m>*</td><td>Multiply</td><td>nNum = nNum * 2</td><td>8</td></tr><tr><td class=m>/</td><td>Divide (quotient)</td><td>nNum = nNum / 2</td><td>2</td></tr><tr><td class=m>+</td><td>Add</td><td>nNum = nNum + 2</td><td>6</td></tr><tr><td class=m>-</td><td>Subtract</td><td>nNum = nNum - 2</td><td>2</td></tr><tr><td class=m>%</td><td>Remainder</td><td>nNum = nNum % 3</td><td>1</td></tr></tbody></table></div><p>The chapter ranks precedence from high to low as <code>* / % + -</code>. Parentheses <code>( )</code> change the order.</p><p class="note"><b>Note (mine):</b> In C, C++ and Java, <code>* / %</code> share one level and <code>+ -</code> share the next, evaluated left to right.</p><div class="lab"><span class="tag">Interactive · evaluate step by step</span><div class="fx">12 + 5 * (10 / 2 + 6)</div><ol class="steps" id="ex5"><li>12 + 5 * (5 + 6)</li><li>12 + 5 * 11</li><li>12 + 55</li><li>67</li></ol><button class="btn go" id="exGo">Next step</button></div><h3>In more detail (my explanation)</h3><ul class="plain"><li><code>%</code> gives the remainder: <code>17 % 5</code> is 2. It is useful for tests such as even (<code>n % 2 == 0</code>).</li><li><code>nNum = nNum + 2</code> is not an equation. The right side is worked out first, then stored back in <code>nNum</code>.</li><li>Whether <code>7 / 2</code> gives 3.5 or 3 depends on the language and data types. Check for a zero divisor before dividing.</li></ul></section>
+<section class="sec" id="d5-rel" data-title="Relational, logical"><div class="sh"><span class="eb">05</span><h2>Relational and Logical Operators</h2></div><div class="lab"><span class="tag">Interactive · compare two values</span><div class="row"><label>nNum1<input type="number" id="r1" value="25"></label><label>nNum2<input type="number" id="r2" value="40"></label></div><div class="mem" id="ro"></div></div><p><strong>Logical operators</strong> combine relational expressions. <code>AND</code> needs all conditions true, <code>OR</code> needs at least one, <code>NOT</code> is true if the condition is not met. Precedence: NOT, AND, OR.</p><p>Example: a discount is given if the day is not Sunday and the amount is greater than $5000.</p><div class="lab" id="labD"><span class="tag">Interactive · discount condition</span><div class="tabs" role="tablist"></div><div></div></div><h3>In more detail (my explanation)</h3><ul class="plain"><li>A relational expression always gives True or False.</li><li><code>AND</code> narrows a condition, while <code>OR</code> widens it.</li><li>Because <code>NOT</code> binds first, then <code>AND</code>, then <code>OR</code>, use parentheses when you mix them: <code>(a OR b) AND c</code> differs from <code>a OR b AND c</code>.</li></ul></section>
+<section class="sec" id="d5-if" data-title="if constructs"><div class="sh"><span class="eb">06</span><h2>The if Constructs</h2></div><p>Conditional execution makes decisions. The three main types are the simple <code>if</code>, <code>if…else</code> and nested <code>if…else</code>. There is no limit on how deeply you can nest.</p><div class="lab" id="labIf"><span class="tag">Interactive · run the pseudocode</span><div class="tabs" role="tablist"></div><div></div></div><p class="note"><b>Note (mine):</b> The chapter’s TV example accepts <code>nType</code> but tests <code>cType</code>; I used <code>cType</code>. Its candidate example accepts <code>nAverage</code> under “Calculate Average”; here it is computed from the two tests. Using <code>AND</code> replaces the nested ifs and is easier to read.</p><h3>In more detail (my explanation)</h3><ul class="plain"><li>Use a simple <code>if</code> when there is something to do only when true, and <code>if…else</code> when there are two paths.</li><li>Use nesting when the second question makes sense only after the first, such as screen size only for a colour TV.</li><li>Test each path, including boundary values: a score of exactly 75 fails <code>&gt; 75</code>, while an average of exactly 80 passes <code>&gt;= 80</code>.</li></ul></section>
+<section class="sec" id="d5-sw" data-title="switch case"><div class="sh"><span class="eb">07</span><h2>The switch…case Construct</h2></div><p>Used when one variable is compared with many values. The matching <code>case</code> runs, <code>break</code> exits, and the optional <code>default</code> runs if nothing matches. Cases can be numeric or character. Stacked cases, as in the vowel example, share one block.</p><div class="lab" id="labSw"><span class="tag">Interactive · switch…case examples</span><div class="tabs" role="tablist"></div><div></div></div><p class="note"><b>Note (mine):</b> The chapter’s calculator writes <code>Num2</code>; it should be <code>nNum2</code>. It also displays <code>nResult</code> after a wrong character, so here the result is shown only for a valid one.</p><h3>In more detail (my explanation)</h3><ul class="plain"><li><code>switch</code> suits exact values of one variable. For ranges (marks above 75) or several variables, use <code>if</code>.</li><li>Without <code>break</code>, execution falls through into the next case. The vowel example uses this on purpose.</li><li>A <code>default</code> case is optional, but it is a good place to handle wrong input.</li></ul></section>
+<section class="sec" id="d5-ex" data-title="Exercises"><div class="sh"><span class="eb">08</span><h2>Exercises</h2></div><p>Write your pseudocode, test values, then compare with the sample answer.</p><div id="exs5"></div></section>
+<section class="sec" id="d5-sum" data-title="Summary and quiz"><div class="sh"><span class="eb">09</span><h2>Summary and Quiz</h2></div><ul class="sum" id="sum5"></ul><h3>Check yourself</h3><div id="quiz5"></div><div class="score"><span id="score5"></span><button class="btn" id="qReset5">Reset quiz</button></div></section>
+</div>
+</main>
 </div>
 
 <script>
@@ -1437,6 +1458,81 @@ mkQuiz($('#quiz4'),$('#score4'),$('#qReset4'),[
  ['In the power flowchart, what happens when Exponent is 0?','The loop body is skipped and Result stays 1',['The loop runs once','The flowchart never stops','Result becomes 0'],'Exponent > 0 is No straight away, so it displays ‘The Result is 1’.']
 ]);
 
+
+/* ===== Day 5 ===== */
+const mem5=()=>{const a=+$('#m1').value,b=+$('#m2').value;$('#mem5').innerHTML=[['4560','first_number',a],['4562','second_number',b],['4564','Sum',a+b]].map(([ad,n,v])=>`<div class="card" style="text-align:center"><p class="k">${ad}</p><div class="big">${fmt(v)}</div><h4>${n}</h4></div>`).join('')};
+$('#m1').oninput=$('#m2').oninput=mem5;mem5();
+const vn=()=>{const v=$('#vn').value;$('#vo').textContent=!v?'Type a name':/[^A-Za-z0-9_]/.test(v)?'✗ No spaces or symbols (underscore is fine)':/^\d/.test(v)?'✗ Most languages do not allow a leading digit':/^[nc][A-Z]/.test(v)?`✓ Follows the guideline: ${v[0]==='n'?'numeric':'character'}`:'✓ Allowed. Tip: start with n or c to show the type'};
+$('#vn').oninput=vn;vn();
+let exI=0;const exL=$$('#ex5 li'),exP=()=>exL.forEach((l,i)=>l.className=i<exI?'done':'');
+$('#exGo').onclick=function(){exI=exI>=4?0:exI+1;exP();this.textContent=exI>=4?'Start again':'Next step'};
+const rel=()=>{const a=+$('#r1').value,b=+$('#r2').value;$('#ro').textContent=[['==',a==b],['!=',a!=b],['>',a>b],['<',a<b],['>=',a>=b],['<=',a<=b]].map(([o,r])=>`nNum1 ${o} nNum2  →  ${r?'True':'False'}`).join('\n')};
+$('#r1').oninput=$('#r2').oninput=rel;rel();
+
+/* each example: [title, inputs[label,default], code, run(values) => [line numbers hit, output]] */
+function proper(code,decl){
+  const L=code.split('\n'),ind=l=>l.length-l.trimStart().length,open=[],o=['<div>begin</div>'];
+  const row=(t,i)=>o.push(`<div${i==null?'':` data-l="${i}"`}>${esc(t)}</div>`),pad=n=>' '.repeat(n+4);
+  (decl||'').split(';').filter(Boolean).forEach(d=>row(pad(0)+d));
+  L.forEach((l,i)=>{
+    while(open.length&&ind(l)<=open[open.length-1])row(pad(open.pop())+'end');
+    row('    '+l,i);
+    if(/^(if|else|switch)/.test(l.trim())&&L[i+1]&&ind(L[i+1])>ind(l)){row(pad(ind(l))+'begin');open.push(ind(l))}
+  });
+  while(open.length)row(pad(open.pop())+'end');
+  row('end');return o.join('');
+}
+function lab5(id,list){
+  const box=$('#'+id),bar=$('.tabs',box),body=bar.nextElementSibling;
+  const show=k=>{
+    const [,ins,code,run]=list[k];
+    [...bar.children].forEach((b,i)=>b.setAttribute('aria-selected',i===k));
+    body.innerHTML=`<div class="row">${ins.map(([l,v])=>`<label>${l}<input type="text" value="${v}" size="8"></label>`).join('')}</div><div class="mem" style="margin:0 0 10px">${proper(code,list[k][4])}</div><div class="out" aria-live="polite"></div>`;
+    const go=()=>{const vals=$$('input',body).map(e=>e.value.trim());const bad=ins.some(([,d],j)=>typeof d==='number'&&(vals[j]===''||!Number.isFinite(+vals[j])));const [hit,out]=bad?[[],'Enter a number in each numeric box']:run(vals);$$('[data-l]',body).forEach(d=>{const on=hit.includes(+d.dataset.l);d.style.color=on?'var(--in)':'';d.style.background=on?'color-mix(in srgb,var(--in) 12%,transparent)':''});$('.out',body).textContent='Output: '+out};
+    $$('input',body).forEach(e=>e.oninput=go);go();
+  };
+  list.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=x[0];b.onclick=()=>show(i);bar.append(b)});show(0);
+}
+lab5('labD',[['Discount',[['nDay','Monday'],['nAmount',6000]],"accept nDay, nAmount\nif (NOT (nDay == ‘Sunday’) AND nAmount > 5000)\n    calculate Discount",([d,a])=>d.toLowerCase()!=='sunday'&&+a>5000?[[0,1,2],'Discount is calculated']:[[0,1],'No discount'],'character nDay;numeric nAmount']]);
+lab5('labIf',[
+['Simple if',[['nNum1',8]],"accept nNum1\nif (nNum1 % 2 == 0)   //remainder is 0\n    display ‘The number is even’",([n])=>+n%2===0?[[0,1,2],'The number is even']:[[0,1],'(nothing)'],'numeric nNum1'],
+['Equal or not',[['nNum1',5],['nNum2',5]],"if nNum1 == nNum2\n    display ‘The numbers are equal’\nelse\n    display ‘The numbers are not equal’",([a,b])=>+a===+b?[[0,1],'The numbers are equal']:[[0,2,3],'The numbers are not equal'],'numeric nNum1, nNum2'],
+['Larger of two',[['nNum1',7],['nNum2',12]],"if nNum1 == nNum2\n    display ‘The numbers are equal’\nelse\n    if nNum1 > nNum2\n        display nNum1\n    else\n        display nNum2",([a,b])=>+a===+b?[[0,1],'The numbers are equal']:+a>+b?[[0,2,3,4],a]:[[0,2,3,5,6],b],'numeric nNum1, nNum2'],
+['TV discount',[['cType (B/C)','C'],['nScreen',21],['nSellingPrice',20000]],"accept cType, nScreen, nSellingPrice\nnDiscount = 0\nif cType == ‘B’\n    compute nDiscount as nSellingPrice * 5 / 100\nelse\n    if cType == ‘C’\n        if nScreen == 14\n            compute nDiscount as nSellingPrice * 8 / 100\n        else\n            if nScreen == 21\n                compute nDiscount as nSellingPrice * 10 / 100\ndisplay nDiscount",([t,z,p])=>{t=t.toUpperCase();const r=(n,h)=>[[0,1,2,...h,11],'nDiscount = '+fmt(+p*n/100)];return t==='B'?r(5,[3]):t!=='C'?r(0,[4,5]):+z===14?r(8,[4,5,6,7]):+z===21?r(10,[4,5,6,8,9,10]):r(0,[4,5,6,8,9])},'character cType;numeric nScreen, nSellingPrice, nDiscount'],
+['Candidate (AND)',[['nTest1',82],['nTest2',79]],"accept nTest1, nTest2\ncompute nAverage as (nTest1 + nTest2) / 2\nif (nTest1 > 75 AND nTest2 > 75 AND nAverage >= 80)\n    display ‘Interview call letter to be sent’\nelse\n    display ‘Rejection letter to be sent’",([a,b])=>+a>75&&+b>75&&(+a + +b)/2>=80?[[0,1,2,3],'Interview call letter to be sent']:[[0,1,2,4,5],'Rejection letter to be sent'],'numeric nTest1, nTest2, nAverage']]);
+const sw=(v,keys,outs,def)=>{const i=keys.indexOf(v),d=3*keys.length+1;return i<0?[[0,d,d+1],def]:[[0,3*i+1,3*i+2,3*i+3],outs[i]]};
+const cs=(k,st)=>`    case ${k}:\n        ${st}\n        break`;
+const WK=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DP=['Marketing','Finance','Customer Care','HR'];
+lab5('labSw',[
+['Day of week',[['nNum',1]],"switch (nNum)\n"+WK.map((d,i)=>cs(i+1,`display ‘${d}’`)).join('\n')+"\n    default:\n        display ‘You have entered a number out of range’",([n])=>sw(n,WK.map((_,i)=>String(i+1)),WK,'You have entered a number out of range'),'numeric nNum'],
+['Calculator',[['nNum1',12],['nNum2',4],['cChar','+']],"switch (cChar)\n"+['+','-','*','/'].map(o=>cs(`‘${o}’`,o==='/'?'if nNum2 != 0\n            compute nResult as nNum1 / nNum2\n            display nResult':`compute nResult as nNum1 ${o} nNum2\n        display nResult`)).join('\n')+"\n    default:\n        display ‘You have entered an incorrect character’",([a,b,o])=>{a=+a;b=+b;const i=['+','-','*','/'].indexOf(o);if(i<0)return [[0,18,19],'You have entered an incorrect character'];const h=i<3?[1,2,3,4].map(x=>x+4*i):b?[13,14,15,16,17]:[13,14,17];return [[0,...h],i===3&&!b?'(nothing: nNum2 is zero)':fmt([a+b,a-b,a*b,a/b][i])]},'numeric nNum1, nNum2, nResult;character cChar'],
+['Call transfer',[['nCall',2]],"switch (nCall)\n"+DP.map((d,i)=>cs(i+1,`display ‘Transfer call to the ${d} department’`)).join('\n')+"\n    default:\n        display ‘Transfer call to the Information department’",([n])=>sw(n,['1','2','3','4'],DP.map(d=>`Transfer call to the ${d} department`),'Transfer call to the Information department'),'numeric nCall'],
+['Vowel',[['cAlphabet','a']],"switch (cAlphabet)\n  case ‘a’ ‘e’ ‘i’ ‘o’ ‘u’ ‘A’ ‘E’ ‘I’ ‘O’ ‘U’:\n    display ‘The alphabet is a vowel’\n    break\n  default:\n    display ‘The alphabet is not a vowel’",([c])=>/^[aeiou]$/i.test(c)?[[0,1,2,3],'The alphabet is a vowel']:[[0,4,5],'The alphabet is not a vowel'],'character cAlphabet']]);
+
+/* exercises: [question, inputs[label,default], answer, pseudocode lines] */
+const E5=[
+['Accept two numbers, divide the first by the second, and display their quotient.',[['a',20],['b',4]],(a,b)=>b?fmt(a/b):'Cannot divide by zero','numeric nNum1, nNum2, nQuotient|accept nNum1, nNum2|if nNum2 == 0|    display ‘Cannot divide by zero’|else|    compute nQuotient as nNum1 / nNum2|    display nQuotient'],
+['Accept distance in kilometers, convert it into meters, and display the result.',[['km',3]],k=>fmt(k*1000)+' meters','numeric nKm, nMeters|accept nKm|compute nMeters as nKm * 1000|display nMeters'],
+['Accept five numbers and display their sum and average.',[['1',10],['2',20],['3',30],['4',40],['5',50]],(...v)=>{const s=v.reduce((x,y)=>x+y);return `Sum = ${fmt(s)}, Average = ${fmt(s/5)}`},'numeric n1, n2, n3, n4, n5, nSum, nAverage|accept n1, n2, n3, n4, n5|compute nSum as n1 + n2 + n3 + n4 + n5|compute nAverage as nSum / 5|display nSum, nAverage'],
+['Accept item name, price and quantity, then display the item name and total value.',[['item','Pen'],['price',10],['qty',5]],(n,p,q)=>`${n}: ${fmt(p*q)}`,'character cItem|numeric nPrice, nQty, nTotal|accept cItem, nPrice, nQty|compute nTotal as nPrice * nQty|display cItem, nTotal'],
+['Accept a number and find out whether it is divisible by five.',[['n',25]],n=>n%5?'Not divisible by 5':'Divisible by 5','numeric nNum|accept nNum|if nNum % 5 == 0|    display ‘Divisible by 5’|else|    display ‘Not divisible by 5’'],
+['Accept three numbers and display the largest.',[['a',12],['b',45],['c',30]],(a,b,c)=>fmt(Math.max(a,b,c)),'numeric nA, nB, nC|accept nA, nB, nC|if nA >= nB AND nA >= nC|    display nA|else|    if nB >= nC|        display nB|    else|        display nC'],
+['Accept the age of a candidate and say whether they are eligible to vote (18 or above).',[['age',18]],a=>a>=18?'You are eligible to vote':'You are not eligible to vote','numeric nAge|accept nAge|if nAge >= 18|    display ‘You are eligible to vote’|else|    display ‘You are not eligible to vote’'],
+['Accept two numbers and display the quotient. Display an error if the second is zero or greater than the first.',[['a',20],['b',4]],(a,b)=>b===0||b>a?'Error':fmt(a/b),'numeric nNum1, nNum2|accept nNum1, nNum2|if nNum2 == 0 OR nNum2 > nNum1|    display ‘Error’|else|    display nNum1 / nNum2'],
+['Enter a year and determine whether it is a leap year.',[['year',2000]],y=>(y%4===0&&y%100!==0)||y%400===0?'Leap year':'Not a leap year','numeric nYear|accept nYear|if (nYear % 4 == 0 AND nYear % 100 != 0) OR nYear % 400 == 0|    display ‘Leap year’|else|    display ‘Not a leap year’']];
+$('#exs5').innerHTML=E5.map((x,i)=>`<div class="ex"><h3><span>Exercise ${i+1}</span></h3><p>${x[0]}</p><textarea placeholder="begin …" aria-label="Your pseudocode for exercise ${i+1}"></textarea><div class="try">${x[1].map(([l,v])=>`<label>${l}<input type="text" size="6" value="${v}"></label>`).join('')}<button class="btn" type="button">Test</button><span class="out"></span></div><details class="sol"><summary>Sample answer (mine)</summary><div><div class="mem">${proper(x[3].split('|').slice(x[3].split('|').findIndex(l=>l.startsWith('accept'))).join('\n'),x[3].split('|').slice(0,x[3].split('|').findIndex(l=>l.startsWith('accept'))).join(';'))}</div></div></details></div>`).join('');
+$$('#exs5 .ex').forEach((el,i)=>{const t=$('textarea',el),k='p5-n'+i;t.value=store.get(k,'');t.oninput=()=>store.set(k,t.value);
+  $('button',el).onclick=()=>{const v=$$('input',el).map((e,j)=>typeof E5[i][1][j][1]==='number'?(e.value.trim()===''?NaN:+e.value):e.value);$('.try .out',el).textContent=v.some(Number.isNaN)?'Enter valid numbers':E5[i][2](...v)}});
+paintSum('#sum5',['Data can be categorised as a constant or a variable.','The common data types are numeric and character.','Arithmetic operators ( * / + - % ) perform calculations.','Relational operators (such as < > ==) test the relationship between two values.','Logical operators (AND, OR, NOT) combine relational expressions.','The three main if constructs are simple if, if…else and nested if…else.','switch…case is used when a large number of conditions must be evaluated.']);
+mkQuiz($('#quiz5'),$('#score5'),$('#qReset5'),[
+['Which keyword takes input from the user?','accept',['display','compute','call'],'accept reads a value into a variable.'],
+['A value that stays fixed during execution is a','constant',['variable','comment','subroutine'],'A variable can change; a constant cannot.'],
+['What is 12 + 5 * (10 / 2 + 6)?','67',['187','43','91'],'Brackets give 11, then 5 * 11 = 55, then add 12.'],
+['Which logical operator has the highest precedence?','NOT',['AND','OR','All are equal'],'The order is NOT, AND, OR.'],
+['Which loop keyword tests at the bottom?','repeat…until',['while','if…else','switch…case'],'repeat…until checks after the statements.'],
+['What does break do in switch…case?','Exits the construct',['Stops the computer','Repeats the case','Runs default'],'Without it, control continues into the next case.'],
+['Is 1900 a leap year?','No',['Yes','Only in February','Cannot be decided'],'It is a century year not divisible by 400.']]);
+
 /* ===== days, nav, scrollspy, progress ===== */
 const nav=$('#nav');
 let day=0,secs=[],seen=new Set(),spy=null,mark=null;
@@ -1467,7 +1563,7 @@ function setDay(d){
 }
 function route(){
   const h=location.hash.slice(1);let d=day||1,el=null;
-  if(/^day-[1-4]$/.test(h))d=+h.slice(-1);
+  if(/^day-[1-5]$/.test(h))d=+h.slice(-1);
   else if(h){el=document.getElementById(h);const v=el&&el.closest('.dayview');if(v)d=+v.dataset.day}
   setDay(d);
   if(el)el.scrollIntoView({behavior:'instant'});else if(h.startsWith('day-')||!h)window.scrollTo({top:0,behavior:'instant'});
